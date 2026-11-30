@@ -14,7 +14,7 @@ export const TYPE_META: Record<FindingType, { label: string; color: string; icon
 const LABEL_META: Record<FindingLabel, { text: string; color: string; title: string }> = {
   FACT: { text: 'Established fact', color: '#7fe3c0', title: 'Stated by the cited record; every quote was found verbatim in the source.' },
   DISPUTED: { text: 'Disputed claim', color: '#ffb86b', title: 'A contested position. The source records that it was claimed, not that it is true.' },
-  HYPOTHESIS: { text: 'AI hypothesis', color: 'var(--violet)', title: 'An AI-, rule- or analyst-suggested question for a human. Not an established fact.' },
+  HYPOTHESIS: { text: 'Hypothesis', color: 'var(--violet)', title: 'An AI-, rule- or analyst-suggested question for a human. Not an established fact.' },
   MISSING: { text: 'Not in materials', color: '#b8c4d2', title: 'The record is referenced but absent from the provided materials.' },
   UNVERIFIED: { text: 'Unverified', color: 'var(--red)', title: 'At least one quote could not be found in the source. Cannot be confirmed until a source is attached.' },
 };

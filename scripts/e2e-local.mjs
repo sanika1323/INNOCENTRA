@@ -66,7 +66,7 @@ await countIs(page.getByTestId('fairness-card'), 1);
 step('fairness review: theory vs review, 4 categories; insight card → detail: flag, note, confirm; flagged filter');
 await page.getByRole('button', { name: 'all', exact: true }).click();
 assert.match(await page.getByTestId('fairness-card').filter({ hasText: 'Did the five take part alongside Reyes?' }).innerText(), /Disputed claim/i);
-assert.match(await page.getByTestId('fairness-card').filter({ hasText: 'Long unrecorded questioning' }).innerText(), /AI hypothesis/i);
+assert.match(await page.getByTestId('fairness-card').filter({ hasText: 'Long unrecorded questioning' }).innerText(), /hypothesis/i);
 step('facts, disputed claims and AI hypotheses are labelled distinctly');
 await page.getByTestId('cat-alternative').click();
 await countIs(page.getByTestId('fairness-card'), 1);
