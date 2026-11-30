@@ -1,4 +1,13 @@
-# Demo case: State v. Marcus Hale (fictional)
+# Demo cases
+
+Two fictional cases to try INNOCENTRA from scratch. Every name, place and event is invented.
+
+| Folder | Case | Files | Best for |
+| --- | --- | --- | --- |
+| [`simple/`](simple/README.md) | State v. Leo Grant | 4 short `.txt` | A quick demo: 3 findings appear instantly, AI steps run fast. See `how-to-run.png`. |
+| `upload/` | State v. Marcus Hale | 5 `.txt` + 1 two-page `.pdf` | A fuller run, described below. |
+
+## State v. Marcus Hale (`upload/`)
 
 A small, made-up robbery case for trying INNOCENTRA from scratch: create the case, upload the files, run every AI step and watch the results appear. Every name, place and event is invented.
 

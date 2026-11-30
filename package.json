@@ -2,8 +2,12 @@
   "name": "innocentra",
   "private": true,
   "version": "1.0.0",
+  "description": "INNOCENTRA: a privacy-first, hybrid-AI case review workspace that gives every piece of evidence a second look (Firebase AI Logic + Gemini Nano + Gemini).",
   "type": "module",
   "license": "Apache-2.0",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -15,14 +19,15 @@
     "e2e:local": "node scripts/e2e-local.mjs http://localhost:4173",
     "e2e:ai": "node scripts/e2e-ai.mjs http://localhost:4174",
     "smoke": "node scripts/smoke.mjs http://localhost:4173 ./screenshots",
-    "deploy": "npm run build && firebase deploy --only hosting,firestore:rules"
+    "deploy": "npm run build && firebase deploy --only hosting,firestore:rules",
+    "lint": "oxlint src tests scripts",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/space-grotesk": "^5.3.0",
     "@radix-ui/react-dialog": "^1.3.1",
-    "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@tanstack/react-query": "^5.108.4",
     "@xyflow/react": "^13.0.3",
@@ -48,6 +53,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "fake-indexeddb": "^6.2.8",
     "jsdom": "^31.0.1",
+    "oxlint": "^1.96.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",

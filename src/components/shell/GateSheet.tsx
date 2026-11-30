@@ -22,7 +22,7 @@ export function GateSheet() {
     <Dialog.Root open onOpenChange={(o) => !o && resolve(null)}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm" />
-        <Dialog.Content className="glass-panel neon-edge fixed left-1/2 top-1/2 z-[60] flex max-h-[86vh] w-[min(720px,94vw)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl p-6" aria-describedby="gate-desc" data-testid="privacy-gate">
+        <Dialog.Content className="glass-panel neon-edge fixed left-1/2 top-1/2 z-[60] flex max-h-[86vh] w-[min(720px,94vw)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl p-6" aria-describedby="gate-desc" style={{ position: 'fixed' }} data-testid="privacy-gate">
           <div className="eyebrow flex items-center gap-2" style={{ color: 'var(--violet)' }}>
             <Icon name="cloud" size={14} /> Privacy gate
           </div>

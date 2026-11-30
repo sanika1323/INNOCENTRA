@@ -51,7 +51,11 @@ export function retrieve(question: string, passages: Passage[], k: number): Pass
   // cover every source: the best passage of each document first ("according to each source"), then the next best
   const out: Passage[] = [];
   const seenDocs = new Set<string>();
-  for (const p of ranked) if (!seenDocs.has(p.documentId) && out.length < k) (seenDocs.add(p.documentId), out.push(p));
+  for (const p of ranked) {
+    if (seenDocs.has(p.documentId) || out.length >= k) continue;
+    seenDocs.add(p.documentId);
+    out.push(p);
+  }
   for (const p of ranked) if (out.length < k && !out.includes(p)) out.push(p);
   // always give the model k passages: then the rest of the case in reading order
   for (const p of passages) if (out.length < k && !out.includes(p)) out.push(p);

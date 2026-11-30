@@ -1,167 +1,271 @@
 # INNOCENTRA
 
-**Find what was overlooked. Show the source. Leave the judgment to people.**
+**Where evidence speaks, and the truth emerges.**
 
-INNOCENTRA is a human-supervised legal evidence review workbench. It helps defence attorneys, public defenders and authorised reviewers examine a (fictional) criminal case for overlooked, contradictory or potentially exculpatory information. It is built for the **#BuildHybridAI · Firebase AI Logic Hackathon 2026**.
+INNOCENTRA is a privacy-first, human-supervised case review workspace. It helps defence attorneys, public defenders, innocence projects and other authorised reviewers take a second look at a criminal case file: it rebuilds the timeline, surfaces contradictions between witnesses, flags records that were cited but never disclosed, and traces every finding back to the exact words in the original evidence.
 
-> Decision support only. Outputs require independent verification by a qualified legal professional. Not legal advice. The two historical sample cases are educational summaries of the public record, written for this app. INNOCENTRA did not process the real investigations.
+It is built for the **#BuildHybridAI · Firebase AI Logic Hackathon 2026 (Web / Chrome)** and uses **Firebase AI Logic hybrid inference**: Gemini Nano on the device first, Gemini in the cloud only when needed and only with the reviewer's consent.
 
-![Home](docs/screenshots/01-home.png)
-![Story](docs/screenshots/04-story-conflict.png)
-![Fairness Review](docs/screenshots/05-fairness.png)
-![Evidence Network](docs/screenshots/06-network.png)
+> **Decision support only.** Outputs require independent verification by a qualified legal professional. Not legal advice. *State v. Jordan Pike* and the demo cases are fictional. The two historical samples are short educational summaries of the public record written for this app; INNOCENTRA did not process the real investigations.
 
-## What it does
+**Demo video:** [youtu.be/6KGhtzFl8Do](https://youtu.be/6KGhtzFl8Do) · **Project description:** [PROJECT_DESCRIPTION.pdf](PROJECT_DESCRIPTION.pdf)
 
-A vivid, Netflix-style theme: a left sidebar (Home · My Cases · Explore · Fairness Review · Settings) with a red active state, a courthouse hero, colour-coded tiles (green, red, gold, purple) and colourful cards on a near-black background. Four places, icon-first, almost no text (Story · Evidence · Network · Fairness, with the Report inside Fairness):
+![Home](docs/screenshots/01-home.webp)
 
-| Surface | What it does |
+| | |
 | --- | --- |
-| **Intro** | ~4.5 s cinematic launch on **every app open** (skip with Esc/Enter, toggle in Settings, skipped for OS reduced-motion). |
-| **Home** (`/`) | Says what the product is in five seconds ("Every Piece of Evidence Deserves a Second Look.", *Add case files → AI cross-checks every source → You decide*), shows a rotating featured case, four feature tiles, then Netflix-style rows: *Continue reviewing*, *Featured investigations*, *All cases* (search, kind filter, create). |
-| **Story** (case home) | The case told visually. A cinematic hero with the original theory and a support-vs-challenge bar, four numbers, then the **storyline**: the whole case on one band coloured by phase (Incident → Investigation → Court → Second look), with conflicts shown as ⚡. Below it is a reel of beat cards (time or date, what happened, who was involved, which evidence). Two accounts of the same moment become one **"versus" card** (for example *Dana Whitfield ~21:40 vs Luis Ortega ~22:10*); they are never merged. Selecting a beat shows the quotes, people, evidence and the questions it raises. |
-| **Evidence** | A gallery of evidence cards (kind, established/disputed, people, finding dots, analyse). Opening one goes to the reader: source document, exact-quote highlights and the AI inspector. **People & accounts** has person cards and a *who said what* matrix, with differing values highlighted and side-by-side comparison. Drag and drop to add files. |
-| **Network** | A link-analysis board rebuilt from scratch. People, evidence and places, and events sit in lanes (events in time order). A barycentre layout keeps crossings down. Card nodes are coloured by type and show a contradiction badge. Links are curved and directional: **supports** solid cyan, **contradicts** dashed coral, **illustrative** dotted, **AI-suggested** animated. The *Supports theory* and *Challenges* lenses, click-to-trace paths and shift-click routes, hover labels, search, filters and a minimap are included. Clicking a node or link explains it, with sources. |
-| **Fairness Review** | The signature page: **Original investigation vs Independent review**, split screen with a VS orb. The theory and the links it rests on are on one side and the four categories (Overlooked evidence · Contradictions · Alternative explanations · Unresolved questions) on the other, with a balance bar below. Then comes an insight board of colour-coded cards. Each card opens a detail panel with the explanation, sources and *open original*, plus confirm / reject (rationale required) / needs review / resolved, flag and notes, all stored in an append-only log. |
-| **Report** (Fairness → Report) | A visual report studio with a scales banner, category tiles and colour-coded finding cards with quotes. Include or exclude findings. Every citation is re-verified before export to HTML, Markdown or PDF. |
+| ![Story with a time conflict](docs/screenshots/02-story-conflict.webp) | ![Fairness Review](docs/screenshots/06-fairness-review.webp) |
+| ![Evidence network](docs/screenshots/05-evidence-network.webp) | ![Privacy Gate](docs/screenshots/12-privacy-gate.webp) |
 
-Every sample and user case uses the same components and data. Facts, disputed claims and AI hypotheses are labelled distinctly everywhere.
+---
 
-### The three seeded issues in *State v. Jordan Pike* (all found deterministically, golden-tested)
+## Contents
 
-1. **Time conflict**: the clerk (WS-01) says *“Around 9:40 PM”*; the passer-by (WS-02) says *“maybe 10:10”*. A second sequence conflict: WS-02's time falls after the 911 call logged at 21:52:07.
-2. **Missing record**: IR-01 ¶6 cites the *“Unit 14 dashcam recording”*, but it is absent from the disclosure log DL-01.
-3. **Open question, not proof**: only WS-02 mentions a *grey pickup truck idling* in the lot.
+1. [The problem and the value](#the-problem-and-the-value)
+2. [Features](#features)
+3. [Technology stack](#technology-stack)
+4. [Architecture](#architecture)
+5. [How Firebase AI Logic is used](#how-firebase-ai-logic-is-used)
+6. [Prerequisites](#prerequisites)
+7. [Installation](#installation)
+8. [Environment configuration](#environment-configuration)
+9. [Firebase setup](#firebase-setup)
+10. [Running locally](#running-locally)
+11. [Testing](#testing)
+12. [Deployment](#deployment)
+13. [Walkthrough: existing case and new case](#walkthrough-existing-case-and-new-case)
+14. [Project structure](#project-structure)
+15. [Security and privacy](#security-and-privacy)
+16. [Limitations](#limitations)
+17. [License](#license)
+
+---
+
+## The problem and the value
+
+Wrongful convictions rarely come from a missing file. They come from a detail that was in the file all along and nobody connected: a witness time that doesn't match the 911 log, a dashcam recording that a report cites but the disclosure log never lists, a vehicle only one person mentions. Reviewers face thousands of pages with little time, and sensitive case material is a poor fit for sending wholesale to a cloud model.
+
+INNOCENTRA's answer:
+
+* **Deterministic checks first.** Time conflicts, missing records and single-source leads are found by code the moment files are added, with no AI and no network.
+* **AI where it helps, on the device first.** Summaries, extraction and questions run on Gemini Nano in Chrome through Firebase AI Logic. Long or cross-document tasks go to Gemini in the cloud only after the reviewer sees and approves the exact passages.
+* **Nothing without a source.** Every AI claim must quote a passage that exists; anything that doesn't is marked **UNVERIFIED** and can't be confirmed.
+* **People decide.** Every finding is a question for a reviewer, with confirm / reject (rationale required) / needs review, stored in an append-only log.
+
+## Features
+
+| Area | What it does |
+| --- | --- |
+| **Home** | Featured cases, recent cases, all cases with search and filters, and a *Create a New Case* card. |
+| **Create case** | Title, theory to test, case type and an **AI mode** chosen per case: *Local only*, *Ask before cloud* or *Auto hybrid*. |
+| **Steps bar** | Shows the review workflow (Add files → AI analyse → AI compare → AI review → Ask AI → Decide & report), ticks steps from real activity and shows a live strip while an AI job runs: step, task, where it runs and elapsed time. |
+| **Story** | The case on one storyline (incident → investigation → court → second look) with beat cards. Two accounts of the same moment become one **versus** card (e.g. *~21:40 vs ~22:10*), never merged. |
+| **Evidence** | Evidence gallery, drag-and-drop intake (`.txt`, `.pdf` via pdf.js), a reader with exact-quote highlights, an **AI summary** card that shows where it ran (ON-DEVICE · Nano / IN-CLOUD · Gemini), and *People & accounts*: a who-said-what matrix with differences highlighted and side-by-side statement comparison. |
+| **Network** | Link-analysis board of people, evidence, places and events. Links are typed (supports / contradicts / illustrative / AI-suggested); clicking a node or link shows the sourced facts behind it. |
+| **Fairness Review** | The original theory against a second look, in four categories: overlooked evidence, contradictions, alternative explanations, unresolved questions. Each finding opens with its sources and **Open original**, which jumps to the exact highlighted quote. |
+| **Ask the case** | Streamed, cited Q&A over the case. Retrieval runs on the device; every quote in the answer is checked against the cited passage. |
+| **Report** | Choose findings and export HTML, Markdown or PDF. Citations are re-verified before export. |
+| **Settings** | Enable local AI (downloads Gemini Nano with real progress), **Test AI now** (one-word prompt to each lane), backend status, Remote Config values, reduced motion. |
+
+### Seeded issues in *State v. Jordan Pike* (found deterministically, golden-tested)
+
+1. **Time conflict:** the clerk (WS-01) says *"Around 9:40 PM"*, the passer-by (WS-02) says *"maybe 10:10"*; WS-02's time also falls after the 911 call.
+2. **Missing record:** IR-01 cites the *"Unit 14 dashcam recording"*, which is absent from the disclosure log DL-01.
+3. **Open question, not proof:** only WS-02 mentions a grey pickup truck idling in the lot.
+
+## Technology stack
+
+| Layer | Technology |
+| --- | --- |
+| UI | React 19, TypeScript, Vite 8, Tailwind CSS 4, framer-motion, Radix Dialog, @xyflow/react (network), three.js / react-three-fiber (intro only) |
+| State and data | Dexie (IndexedDB) with live queries, zustand, TanStack Query, zod (schema validation of every model output) |
+| Documents | pdf.js (`pdfjs-dist`) for text extraction; a paragraph segmenter assigns stable ids like `WS-01·p1·¶2` |
+| AI | **Firebase AI Logic** (`firebase/ai`, SDK 12.19): `getAI` + `GoogleAIBackend`, `getGenerativeModel` with `InferenceMode` (on-device Gemini Nano via Chrome's Prompt API, cloud Gemini) |
+| Firebase | App Check (reCAPTCHA Enterprise), Authentication (Anonymous + Google), Cloud Firestore, Remote Config, Hosting |
+| Quality | Vitest (unit + golden tests), Playwright (browser end-to-end), oxlint, `tsc` strict type-check |
 
 ## Architecture
 
 ```
-CHROME (on device)                                                        FIREBASE / GOOGLE CLOUD
-Case Desk UI ─► Intake + Segmenter ─► Task Router ─► Route Ledger
-                 (pdf.js → ¶ ids)      │ probe Nano · policy
-           ┌───────────────────────────┴──────────────────────────┐
-   LOCAL LANE (ONLY_ON_DEVICE)                     CLOUD LANE (PREFER_IN_CLOUD)
-   AI Logic SDK → Gemini Nano (Prompt API)         Privacy Gate (consent + trim passages)
-   summaries · event/entity/record extraction      → AI Logic SDK ──HTTPS──► App Check → AI Logic proxy → Gemini
-           └──── fallback (unavailable/failed) ──► Privacy Gate                       statement diff · fairness review · report
-                                   ▼
-   zod validator (retry once) → Citation Verifier (quote ∈ passage, else UNVERIFIED) → deterministic rules
-                                   ▼
-   IndexedDB (Dexie): case text, passages, events, findings, cache          Firestore: case metadata + append-only
-   Review Board / Reports ── decisions (server-confirmed) ──────────────────► decisions + audit · Auth · Hosting
+CHROME (on the reviewer's device)                                     FIREBASE / GOOGLE CLOUD
+ Intake (pdf.js) ─► Segmenter (¶ ids) ─► Deterministic rules ─► Findings
+                                    │     (time conflicts · missing records · single-source leads)
+                                    ▼
+                              Task Router  ── probes Nano, applies the case's AI mode,
+                                    │          logs every call in the Route Ledger
+          ┌─────────────────────────┴──────────────────────────┐
+  LOCAL LANE                                            CLOUD LANE
+  Firebase AI Logic · ONLY_ON_DEVICE                   Privacy Gate (preview + trim passages)
+  Gemini Nano (Chrome Prompt API)                      Firebase AI Logic · PREFER_IN_CLOUD ──► App Check ─► Gemini
+  summaries · extraction · short Q&A                   statement comparison · fairness review · long Q&A
+          └────────────── fallback if Nano is unavailable or fails ──► Privacy Gate
+                                    ▼
+          zod validation (one retry) ─► Citation Verifier (quote must exist in the passage, else UNVERIFIED)
+                                    ▼
+  IndexedDB: case text, passages, events, findings, AI cache     Firestore: case metadata, reviewer decisions
+  Review board · Report ─────── decisions (server-confirmed) ──► and audit (append-only) · Auth · Hosting
 ```
 
-* **Case text never leaves the device** unless the reviewer approves specific passages in the Privacy Gate. Firestore stores metadata and reviewer decisions only.
-* **AI extracts, code compares.** Timeline ordering, time-conflict, missing-record and single-source checks are deterministic. They run with or without AI and are covered by golden tests.
-* **Nothing renders without a verified quote.** Every model output is schema-validated (zod), and every quote must be found in the cited passage. A quote that is not found produces an **UNVERIFIED** finding, which cannot be confirmed until a reviewer attaches a source by selecting text in the viewer.
-* **Route Ledger.** Every AI call logs the task, requested lane, the SDK's own `response.inferenceSource`, reason, latency and number of passages sent. Cached results are labelled `cached · originally ON_DEVICE/IN_CLOUD`.
+* **Case text stays on the device.** Firestore stores only case metadata and reviewer decisions; passages reach the cloud only through the Privacy Gate.
+* **AI extracts, code compares.** Ordering and conflict checks are deterministic and run with or without AI.
+* **Route Ledger.** Each AI call records the task, the requested lane, the SDK's own `response.inferenceSource`, the reason, latency and how many passages were sent.
 
-### How Firebase AI Logic is used (`src/ai/hybrid.ts`, `src/ai/router.ts`)
+## How Firebase AI Logic is used
 
-* `getAI(app, { backend: new GoogleAIBackend() })`, then `getGenerativeModel(ai, { mode, onDeviceParams, inCloudParams })` with SDK `firebase@12.19` (≥ 12.5 required).
-* **Local tasks** use `InferenceMode.ONLY_ON_DEVICE` with `onDeviceParams.promptOptions.responseConstraint` (JSON Schema), so failures are explicit and the UI can state why before offering the cloud.
-* **Cloud tasks** use `InferenceMode.PREFER_IN_CLOUD` with `inCloudParams.generationConfig.responseJsonSchema`. If the cloud fails (for example with quota) and Nano is ready, the SDK degrades to on-device. The ledger shows what actually happened.
-* `model.initializeDeviceModel(onProgress)` runs from the **Enable local AI** button (user gesture) with real download progress.
-* The route pill and ledger display `result.response.inferenceSource` (`on_device` / `in_cloud`).
-* App Check uses reCAPTCHA Enterprise for hosted builds and a debug token for local development.
-* **All four SDK modes are used, each for a reason.** A per-case privacy mode picks between them:
+Firebase AI Logic is imported from the real SDK and called at runtime; there is no mock in the application code. (The `e2e:ai` test stubs only the network edges, in the test script.)
 
-  | Case privacy mode | Short input (≤ Remote Config `local_char_limit`) | Long input |
-  | --- | --- | --- |
-  | **Auto hybrid** (default for the public-record samples) | `PREFER_ON_DEVICE`: Nano when available, otherwise the SDK uses the cloud | `PREFER_IN_CLOUD` |
-  | **Ask before cloud** (default for user cases and Pike) | `ONLY_ON_DEVICE` | Privacy Gate (preview and trim passages) → `PREFER_IN_CLOUD` |
-  | **Local only** | `ONLY_ON_DEVICE` | refused, with the reason stated |
+| File | What it does |
+| --- | --- |
+| `src/services/firebase.ts` | `initializeApp`, `initializeAppCheck(ReCaptchaEnterpriseProvider)`, then **`getAI(app, { backend: new GoogleAIBackend() })`**. |
+| `src/ai/hybrid.ts` | **`getGenerativeModel(ai, { mode, onDeviceParams, inCloudParams })`** for structured tasks (JSON Schema passed to both lanes: `responseConstraint` on device, `responseJsonSchema` in the cloud) and a free-text model for streaming. Also `initializeDeviceModel(onProgress)` for the *Enable local AI* button. |
+| `src/ai/runtime.ts` | Executes a task with **`model.generateContent(prompt)`** and reads **`response.inferenceSource`** (`on_device` / `in_cloud`). |
+| `src/ai/router.ts` | Routing policy: local first, Privacy Gate before any cloud call, offline queue, error classification (quota, App Check, unavailable), validation retry, cache, ledger. |
+| `src/ai/tasks.ts` | The task prompts and zod schemas: summarise, extract events/entities/records, compare statements, fairness review, report. |
+| `src/ai/ask.ts` | *Ask the case*: on-device retrieval, **`generateContentStream`**, citation checking, and an on-device → Privacy Gate → cloud fallback. |
+| `src/ai/selfTest.ts` | *Test AI now*: one-word prompt with `ONLY_ON_DEVICE` and with `ONLY_IN_CLOUD`. |
+| `src/ai/probe.ts` | Checks Gemini Nano availability (`LanguageModel.availability`) and explains why it is unavailable. |
+| `src/services/remoteConfig.ts` | Remote Config: `cloud_model`, `local_char_limit`, `ask_top_k`, `ask_enabled`. |
 
-* **Ask the case** (`src/ai/ask.ts`, *Ask AI* button in every case) is streamed, cited Q&A with `generateContentStream`. Retrieval (BM25 over passages) runs on the device. The *Relevant passages* scope fits Gemini Nano. The *Whole case* scope is handed to Gemini in the cloud once it exceeds the on-device limit, which is the "summarise on-device, hand long documents to the cloud" pattern. Each answer shows the SDK's `inferenceSource` (ON-DEVICE · Gemini Nano / IN-CLOUD · Gemini), the SDK mode and the reason. Every quote is then checked against the cited passage and marked as verified or not.
-* **Remote Config** (`src/services/remoteConfig.ts`) tunes the hybrid policy without a redeploy. Parameters: `cloud_model`, `local_char_limit` (the on-device → cloud hand-off threshold), `ask_top_k`, and `ask_enabled` (kill switch). In-code defaults apply when no template is published. Settings shows the active values.
-* Firebase products used: **AI Logic** (hybrid), **App Check**, **Authentication** (anonymous and Google), **Firestore** (append-only, server-confirmed decisions and audit), **Remote Config** and **Hosting**.
+**Inference modes by the case's AI mode**
 
-### Data model
+| AI mode | Short input (≤ `local_char_limit`) | Long or cross-document input |
+| --- | --- | --- |
+| **Auto hybrid** (public or synthetic material) | `PREFER_ON_DEVICE`: Nano when available, otherwise the cloud | `PREFER_IN_CLOUD` |
+| **Ask before cloud** (default for new cases) | `ONLY_ON_DEVICE` | Privacy Gate → `PREFER_IN_CLOUD` |
+| **Local only** | `ONLY_ON_DEVICE` | refused, with the reason shown |
 
-`Case → Document → Passage (id = CODE·pN·¶M, char offsets) → Event | Finding (SourceRef{passageId, quote, offsets, verified}) → Decision (append-only)`
+Switch the mode any time from the AI-mode button in the case header. The route badge on every AI result shows what the SDK actually used.
 
-Finding labels: `FACT` (all quotes verified) · `DISPUTED` (claim contested in the record) · `HYPOTHESIS` (question, not proof) · `MISSING` (not in materials) · `UNVERIFIED`.
-Relations (Evidence Network edges): `supports | contradicts | neutral` × `documented | ai_suggested | illustrative`, each with source refs.
-Passages, events, findings and relations are keyed by `[caseId+id]`, so ids like `WS-01·p1·¶2` never collide between cases.
+## Prerequisites
 
-## Run it
+* **Node.js** 20.19+ or 22.12+ and npm.
+* **Chrome desktop** for on-device AI. Gemini Nano needs Chrome's Prompt API and capable hardware (Google's published requirements: a GPU with more than 4 GB VRAM, or 16 GB RAM and 4+ CPU cores; about 22 GB free disk for the model). If the Prompt API is not enabled by default in your Chrome version, enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`.
+* A **Firebase project** (Blaze plan not required for the Gemini Developer API) for AI features, sign-in and decision sync. The app also runs without Firebase in device-only mode.
+* **Firebase CLI** (`npm i -g firebase-tools`) for deployment.
+
+## Installation
 
 ```bash
+git clone https://github.com/sanika1323/INNOCENTRA.git
+cd INNOCENTRA
 npm install
-npm run dev            # http://localhost:5173. Works fully without Firebase: rules, review, reports and intake
-npm test               # 48 unit/golden tests: segmenter, verifier, time extraction, timeline, router, report, case packs, DB migration
 ```
 
-Without a Firebase project, the app runs in **device mode**. Everything is stored in IndexedDB, and AI routes report *“AI not configured”* in the ledger rather than pretending.
+## Environment configuration
 
-### Connect Firebase (enables Gemini Nano + Gemini cloud, Auth, Firestore)
+Copy the template and fill in your Firebase web app values:
 
-1. Create a Firebase project. In **AI Services → AI Logic → Get started**, choose the **Gemini Developer API**. The guided setup enforces App Check for AI Logic.
-2. Add a **Web app**, then copy its config into `.env` (see `.env.example`).
-3. **App Check**: register a **reCAPTCHA Enterprise** key for your Hosting domain → `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY`. For local development, set `VITE_APPCHECK_DEBUG=true` and register the debug token printed in the console (*App Check → Apps → Manage debug tokens*). Never commit debug tokens.
-4. **Authentication**: enable *Anonymous* and *Google* providers.
-5. **Firestore**: create a database, then `firebase deploy --only firestore:rules`. The rules allow decisions and audit entries to be created only (no update or delete), by the case owner.
-6. Set `VITE_CLOUD_MODEL` to a model available in your project (Firebase docs list `gemini-3.5-flash-lite` as the default; check before you deploy).
-7. `npm run deploy` (Firebase Hosting + rules).
+```bash
+cp .env.example .env
+```
 
-### Gemini Nano in Chrome
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` | for AI and sync | Firebase web app config (Project settings → Your apps). |
+| `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` | for hosted builds | App Check provider key for your Hosting domain. |
+| `VITE_APPCHECK_DEBUG` | local dev only | `true` prints an App Check debug token in the console to register. |
+| `VITE_APPCHECK_DEBUG_TOKEN` | local dev only | Optional fixed debug token registered in App Check. **Never commit it.** Used only in development builds. |
+| `VITE_CLOUD_MODEL` | optional | Default cloud model (Remote Config `cloud_model` overrides it). Default `gemini-3.5-flash-lite`. |
 
-Chrome Desktop **139+**. Enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, restart, then open **Settings (avatar) → Enable local AI** to download the model with progress. The same panel explains why Nano is unavailable when it is.
+`.env` is git-ignored. `.env.e2e` holds dummy values used only by the `e2e:ai` test build.
 
-### Limitations (stated honestly)
+## Firebase setup
 
-* On-device inference is single-turn text only. PDFs are converted to text with pdf.js first, and scanned/image-only PDFs have no text layer (no OCR).
-* Inputs over ~6,000 characters are not sent to Nano. They are chunked by passage or routed through the Privacy Gate.
-* Time normalisation assumes a single incident day. Timezones are not stated in the sources, so times are shown as written.
-* The historical sample cases are short paraphrased summaries of the public record, not original case files. Their sources (Wikipedia, the Innocence Project, History.com, PBS Frontline) are listed on each case's Overview. Findings marked *AI hypothesis* in them are illustrative and were written for the demo, not produced by an analysis of the real files.
-* Hosted demos need a real reCAPTCHA Enterprise key. Debug tokens only work on the registered machine.
+1. **Create a project** in the Firebase console.
+2. **AI Logic:** *AI Services → AI Logic → Get started*, choose the **Gemini Developer API**.
+3. **Web app:** add a Web app and copy its config into `.env`.
+4. **App Check:** register a **reCAPTCHA Enterprise** key for your Hosting domain (`VITE_RECAPTCHA_ENTERPRISE_SITE_KEY`) and enforce App Check for AI Logic. For local development add a debug token under *App Check → Apps → Manage debug tokens*.
+5. **Authentication:** enable the *Anonymous* and *Google* providers; add `localhost` and your Hosting domain to authorised domains.
+6. **Firestore:** create a database, then deploy the rules: `firebase deploy --only firestore:rules`. Decisions and audit entries are create-only, by the case owner.
+7. **Remote Config (optional):** publish `cloud_model`, `local_char_limit` (e.g. `3500` to make the on-device → cloud hand-off easy to see), `ask_top_k` and `ask_enabled`. In-code defaults apply otherwise.
+8. **CLI:** `firebase login`, then `firebase use <your-project-id>` (this writes `.firebaserc`).
 
-## Verification
+## Running locally
 
-| Command | What it proves |
+```bash
+npm run dev          # http://localhost:5173
+```
+
+* Without `.env`, the app runs fully on the device: intake, rules, Story, Network, Fairness Review and reports work, and AI actions say *"AI not configured"* instead of pretending.
+* With Firebase configured, open **Settings → Enable local AI** to download Gemini Nano, then **Test AI now** to check both lanes.
+* Try the demo cases in `demo-case/` (see `demo-case/simple/README.md` and `demo-case/how-to-run.png`).
+
+## Testing
+
+| Command | What it checks |
 | --- | --- |
-| `npm test` | Segmenter ids/offsets, verifier accept/reject/re-anchor, label rules, time extraction, timeline order, **golden 3/3 seeded issues**, router policy (local, fallback, local-only, gate trimming, decline, offline queue, invalid JSON retry, cache, quota/App Check classification), report validation |
-| `npm run build && npm run preview` then `npm run e2e:local` | Browser E2E without Firebase: home → historical case, disclaimer, Story (storyline, beats, beat detail), Fairness Review (theory vs review, categories, detail panel: flag, note, confirm; flagged filter; label distinction; open original → exact highlight), Evidence Network (search, node inspector, edge "why linked", lenses, filters), people & accounts matrix, Pike "versus" conflict beat → compare, rejection-needs-rationale, new case + dropzone + .txt/.pdf intake, report validation + HTML export, persistence across reload |
-| `npm run build:e2e && npm run preview:e2e` then `npm run e2e:ai` | Browser E2E of the **real Firebase AI Logic SDK paths**, with only the network edges stubbed (Gemini endpoint, Identity Toolkit, Prompt API stub). It checks the ONLY_ON_DEVICE route, the Privacy Gate sending only approved passages, JSON schema sent to Gemini, fabricated quotes turning UNVERIFIED and not confirmable, fairness review decline/accept, credibility-language filter, a 429 degrading to Nano, a 429 without Nano reporting quota, no Prompt API falling back through the gate, offline queueing, and Firestore unreachable meaning a decision is never shown as saved |
+| `npm run typecheck` | TypeScript strict type-check. |
+| `npm run lint` | oxlint over `src`, `tests` and `scripts`. |
+| `npm test` | Vitest: segmenter ids/offsets, citation verifier, time extraction, timeline order, golden test of the three Pike issues, router policy (local, fallback, local-only, gate trimming, decline, offline queue, invalid-JSON retry, cache, quota / App Check errors), Ask retrieval and citations, report validation, case packs, DB migration. |
+| `npm run build && npm run preview`, then `npm run e2e:local` | Playwright end to end without Firebase: home, sample case Story, Fairness Review (flag, note, confirm, open original → exact highlight), Network, People & accounts, new case + `.txt`/`.pdf` intake, report export, persistence. |
+| `npm run build:e2e && npm run preview:e2e`, then `npm run e2e:ai` | Playwright end to end of the real Firebase AI Logic SDK code paths, with only the network edges stubbed: on-device route, Privacy Gate sends only approved passages, schema sent to Gemini, fabricated quotes become UNVERIFIED, quota fallback to Nano, offline queue, Firestore failure never shown as saved. |
+| `npm run verify` | typecheck + lint + unit tests + production build in one go. |
+
+Playwright tests need a Chromium browser (`npx playwright install chromium`).
+
+## Deployment
+
+```bash
+npm run deploy       # vite production build, then firebase deploy --only hosting,firestore:rules
+```
+
+Hosting serves `dist/` with SPA rewrites and security headers (see `firebase.json`). Hosted builds use reCAPTCHA Enterprise for App Check; debug tokens are never used in production builds.
+
+## Walkthrough: existing case and new case
+
+**Existing case — State v. Jordan Pike**
+1. Home → open *State v. Jordan Pike*.
+2. **Story:** the storyline shows the conflict beat *~21:40 vs ~22:10*; **Compare** shows both statements side by side.
+3. **Evidence → People:** the account matrix highlights where witnesses differ.
+4. **Network:** search *Jordan Pike* to see the node's sourced facts.
+5. **Fairness:** open *Incident time differs by ~30 min* → **open original** jumps to the highlighted quote.
+
+**New case — State v. Leo Grant** (`demo-case/simple/`)
+1. Sidebar **+** → title, theory, AI mode → *Create and add evidence*.
+2. Drop the four files. **Fairness** shows three findings at once, before any AI: ~30 min time difference, *CCTV camera 2* cited but not disclosed, a white van seen by one witness.
+3. **✦ Analyse all** (Evidence) runs AI summaries; the Steps bar shows progress and where each call runs. In *Ask before cloud* mode the **Privacy Gate** lists exactly which passages would be sent.
+4. **Evidence → People → AI compare**, **Fairness → AI review**, **Ask AI**: try *What time did the theft happen, according to each witness?*
+5. Confirm a finding, then **Report** → export.
 
 ## Project structure
 
 ```
 src/
-  app/            App, routes
-  ai/             hybrid.ts (Firebase AI Logic models), router.ts (policy), tasks.ts (schemas+prompts), probe.ts, runtime.ts
-  core/           segmenter, verifier, timeExtract, timeline, missingRefs, leads, pipeline, types
-  data/           Dexie DB + live-query hooks
-  services/       firebase, auth, firestore, intake (pdf.js), packs, analysis, review, report
-  components/     shell (rail, top bar, gate, activity, settings), effects (SourceTrace), shared
-  features/       intro, home, story (storyline model + reel), evidence (gallery hub), case-desk (reader), witnesses
-                  (people & accounts), network (lane layout + graph), fairness (Fairness Review), reports, settings
-  caseTypes.ts    case-type kits (robbery, assault, homicide, DUI)
-public/cases/    case packs: central-park-five, norfolk-four (historical, educational), pike (fictional)
-tests/            vitest unit + golden tests, fixtures
-scripts/          e2e-local.mjs, e2e-ai.mjs, smoke.mjs (Playwright)
-firestore.rules · firebase.json · LICENSE (Apache-2.0)
+  ai/           Firebase AI Logic models (hybrid.ts), routing policy (router.ts), task prompts and schemas (tasks.ts),
+                runtime binding (runtime.ts), Ask the case (ask.ts), Nano probe (probe.ts), self-test (selfTest.ts)
+  app/          App shell and routes
+  core/         Deterministic engine: segmenter, citation verifier, time extraction, timeline, missing records, leads, types
+  data/         Dexie database and live-query hooks
+  services/     Firebase init, auth, Firestore sync, Remote Config, intake (pdf.js), case packs, analysis, review, report
+  components/   Shell (sidebar, case header, steps bar, Privacy Gate, settings, dialogs), shared UI, art, effects
+  features/     home, discovery, story, evidence, case-desk (reader), witnesses, network, fairness, review-board,
+                reports, ask, settings, intro
+  store/        zustand stores (runtime state, investigation state)
+  styles/       Design tokens
+public/         Brand art, icons, and case packs (pike: fictional; central-park-five, norfolk-four: educational summaries)
+tests/          Vitest unit and golden tests, fixtures
+scripts/        Playwright end-to-end scripts (e2e-local, e2e-ai, smoke)
+demo-case/      Demo cases to upload from scratch, with a step-by-step guide
+docs/           Screenshots used in this README
+PROJECT_DESCRIPTION.pdf   Project description (problem, features, Firebase AI Logic integration)
+LICENSE, NOTICE           Apache License 2.0
 ```
 
-## Ethics guardrails built in
+## Security and privacy
 
-No guilt, credibility or verdict output; model output containing such language is filtered. Questions are phrased as questions. Every finding is traceable to a source passage or labelled unverified. Human decisions are explicit, reversible and audited. Animations reflect real state only: no fake progress or fake saves. Reduced-motion mode, keyboard alternatives and a 2D/list graph are available.
+* No secrets are committed: `.env` is git-ignored and `.env.example` holds empty placeholders. The Firebase web config is not secret, but App Check debug tokens are; they are read only in development builds.
+* App Check protects AI Logic calls; Firestore rules are least-privilege (owner-only reads, create-only decisions and audit).
+* Case text stays in IndexedDB on the device. The cloud lane sends only passages the reviewer approves in the Privacy Gate.
+* Model output with guilt, credibility or verdict language is filtered; findings are phrased as questions for a person.
 
-Licensed under the Apache License 2.0.
+## Limitations
 
-## Hackathon submission checklist (#BuildHybridAI · Web / Chrome)
+* On-device inference is text only. Scanned PDFs without a text layer are not OCR'd.
+* Inputs over the on-device limit (Remote Config `local_char_limit`, default 6,000 characters) are chunked or routed through the Privacy Gate.
+* Time normalisation assumes a single incident day; times are shown as written.
+* Gemini Nano availability depends on Chrome version, hardware and model download; *Settings* explains the current state.
+* The historical sample cases are paraphrased summaries; their *hypothesis* findings were written for the demo.
 
-1. **Firebase project**: enable AI Logic (Gemini Developer API), App Check (reCAPTCHA Enterprise key for the Hosting domain), Auth (Anonymous and Google), Firestore and Remote Config. Put the web config in `.env`.
-2. **Remote Config template**: publish `local_char_limit = 3500` so the *Whole case* question in *Ask the case* visibly hands off to the cloud, while *Relevant passages* stay on Gemini Nano.
-3. **Deploy**: `npm run build && firebase deploy` (Hosting + rules). Submit the hosted URL. Judges need Chrome Desktop 139+ with `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` enabled, then **Settings → Enable local AI**.
-4. **Demo video (≤ 3 min)**:
-   1. Home.
-   2. A sample case's Story.
-   3. *Ask AI*, relevant question → **ON-DEVICE · Gemini Nano**, streaming, quotes verified.
-   4. *Whole case* → **IN-CLOUD · Gemini** with the reason.
-   5. Switch the case to *Local only* and ask the whole-case question → refused with the reason.
-   6. Fairness Review → *Run independent AI review*.
-   7. Network.
-   8. Report export.
-   9. DevTools offline → on-device answers still work.
-5. **Public repo** with this README, LICENSE (Apache-2.0) and the e2e scripts.
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).

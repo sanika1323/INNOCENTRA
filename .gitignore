@@ -1,18 +1,36 @@
-node_modules
-dist
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-e2e/
+*.tsbuildinfo
+
+# Local environment and Firebase CLI state (never commit secrets or debug tokens)
 .env
 .env.local
+.env.*.local
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Test and tooling output
+test-results/
+coverage/
+screenshots/
 *.log
-test-results
-.firebase
-dist-e2e
-screenshots
-innocentra-ui-update.tar.gz
-innocentra-ui-v3.tar.gz
-innocentra-ui-v4.tar.gz
-innocentra-ai.tar.gz
-innocentra-ui-v5.tar.gz
-innocentra-ui-v6.tar.gz
-innocentra-demo-case.tar.gz
+
+# Local-only working files
+demo-video/
 _to_delete/
 *.tar.gz
+*.tgz
+.film-assets/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
