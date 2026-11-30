@@ -37,7 +37,8 @@ It is built for the **#BuildHybridAI · Firebase AI Logic Hackathon 2026 (Web / 
 14. [Project structure](#project-structure)
 15. [Security and privacy](#security-and-privacy)
 16. [Limitations](#limitations)
-17. [License](#license)
+17. [Team](#team)
+18. [License](#license)
 
 ---
 
@@ -266,6 +267,11 @@ LICENSE, NOTICE           Apache License 2.0
 * Gemini Nano availability depends on Chrome version, hardware and model download; *Settings* explains the current state.
 * The historical sample cases are paraphrased summaries; their *hypothesis* findings were written for the demo.
 
+## Team
+
+* **Sanika Satpute**
+* **Chirag Deshmukh**
+
 ## License
 
-Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).
+Copyright 2026 Sanika Satpute and Chirag Deshmukh. Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).
