@@ -14,3 +14,5 @@ innocentra-ai.tar.gz
 innocentra-ui-v5.tar.gz
 innocentra-ui-v6.tar.gz
 innocentra-demo-case.tar.gz
+_to_delete/
+*.tar.gz
