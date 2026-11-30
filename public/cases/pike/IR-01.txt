@@ -1,0 +1,19 @@
+CODE: IR-01
+TITLE: Incident Report — Harbor Street Market robbery
+KIND: incident_report
+AUTHOR: Officer R. Alvarez, Millbrook Police Department
+DATE: 2026-03-08
+---
+On 03/08/2026 at 22:09 hours I was dispatched to Harbor Street Market, 412 Harbor Street, regarding a reported robbery.
+
+I arrived on scene at 22:14 hours and made contact with the store clerk, Dana Whitfield, who stated that a male had demanded cash from the register and left on foot.
+
+Whitfield described the suspect as a male, approximately six feet tall, wearing a black jacket and dark jeans.
+
+At 22:31 hours officers located Jordan Pike near the corner of Harbor Street and Fifth Avenue. Pike was detained and transported to Millbrook Central for processing.
+
+Store CCTV was requested from the store owner. The owner advised that the recorder had malfunctioned and that no footage was retained for the evening.
+
+I reviewed the Unit 14 dashcam recording from the responding vehicle, which shows the approach along Harbor Street. The recording was retained for this case.
+
+Evidence collected: one latent print lift from the counter surface, submitted to the county laboratory.

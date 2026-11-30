@@ -1,0 +1,834 @@
+{
+ "version": 2,
+ "id": "norfolk-four",
+ "title": "The Norfolk Four",
+ "caseRef": "Commonwealth v. Williams et al. (Va.)",
+ "caseType": "homicide",
+ "kind": "historical",
+ "jurisdiction": "Norfolk, Virginia",
+ "year": "1997",
+ "location": "Norfolk, Virginia",
+ "tagline": "Four confessions. One DNA profile. It belonged to none of them.",
+ "synopsis": "Four Navy sailors confessed to the 1997 rape and murder of Michelle Moore-Bosko. DNA matched another man, who said he acted alone. The four received absolute pardons in 2017.",
+ "outcome": "Absolute pardons, 2017",
+ "theme": "harbor",
+ "featured": true,
+ "disclaimer": "Educational demonstration based on the public historical record. The documents are summaries written for INNOCENTRA, not original case files. INNOCENTRA did not process the real investigation; findings marked AI hypothesis are illustrative.",
+ "sources": [
+  {
+   "title": "Norfolk Four — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Norfolk_Four"
+  },
+  {
+   "title": "Innocence Project — The Norfolk Four",
+   "url": "https://innocenceproject.org/?p=52744"
+  },
+  {
+   "title": "PBS FRONTLINE — Norfolk Four pardoned",
+   "url": "https://www.pbs.org/wgbh/frontline/article/norfolk-four-pardoned-20-years-after-false-confessions"
+  }
+ ],
+ "workingTheory": "Original theory: Danial Williams, Joseph Dick Jr., Derek Tice and Eric Wilson, with others, raped and killed Michelle Moore-Bosko, as described in their confessions.",
+ "documents": [
+  "NF-01.txt",
+  "NF-02.txt",
+  "NF-03.txt",
+  "NF-04.txt",
+  "NF-05.txt",
+  "NF-06.txt"
+ ],
+ "people": [
+  {
+   "name": "Danial Williams",
+   "role": "defendant (pardoned)",
+   "statementDocs": [
+    "NF-02"
+   ],
+   "claims": [
+    {
+     "topic": "Confession",
+     "value": "Confessed July 9, 1997 after polygraph",
+     "passageId": "NF-02·p1·¶3",
+     "quote": "After being told he had failed a polygraph examination, Williams confessed on July 9, 1997"
+    },
+    {
+     "topic": "DNA comparison",
+     "value": "No match",
+     "passageId": "NF-03·p1·¶2",
+     "quote": "DNA recovered from the crime scene matched none of the four sailors"
+    },
+    {
+     "topic": "Acted alone?",
+     "value": "Described a group attack",
+     "passageId": "NF-02·p1·¶6",
+     "quote": "the number of alleged attackers grew"
+    },
+    {
+     "topic": "Outcome",
+     "value": "Absolute pardon, 2017",
+     "passageId": "NF-05·p1·¶5",
+     "quote": "On March 21, 2017, Governor Terry McAuliffe granted absolute pardons to all four men"
+    }
+   ]
+  },
+  {
+   "name": "Joseph Dick Jr.",
+   "role": "defendant (pardoned)",
+   "statementDocs": [
+    "NF-02"
+   ],
+   "claims": [
+    {
+     "topic": "Confession",
+     "value": "Confessed; conflicted with Williams",
+     "passageId": "NF-02·p1·¶4",
+     "quote": "giving an account that conflicted with both Williams's confession and the crime scene"
+    },
+    {
+     "topic": "DNA comparison",
+     "value": "No match",
+     "passageId": "NF-03·p1·¶2",
+     "quote": "DNA recovered from the crime scene matched none of the four sailors"
+    },
+    {
+     "topic": "Acted alone?",
+     "value": "Described a group attack",
+     "passageId": "NF-02·p1·¶6",
+     "quote": "the number of alleged attackers grew"
+    },
+    {
+     "topic": "Outcome",
+     "value": "Absolute pardon, 2017",
+     "passageId": "NF-05·p1·¶5",
+     "quote": "On March 21, 2017, Governor Terry McAuliffe granted absolute pardons to all four men"
+    }
+   ]
+  },
+  {
+   "name": "Derek Tice",
+   "role": "defendant (pardoned)",
+   "statementDocs": [
+    "NF-02"
+   ],
+   "claims": [
+    {
+     "topic": "Confession",
+     "value": "Confessed within months",
+     "passageId": "NF-02·p1·¶5",
+     "quote": "Derek Tice and Eric Wilson had also confessed"
+    },
+    {
+     "topic": "DNA comparison",
+     "value": "No match",
+     "passageId": "NF-03·p1·¶2",
+     "quote": "DNA recovered from the crime scene matched none of the four sailors"
+    },
+    {
+     "topic": "Acted alone?",
+     "value": "Described a group attack",
+     "passageId": "NF-02·p1·¶6",
+     "quote": "the number of alleged attackers grew"
+    },
+    {
+     "topic": "Outcome",
+     "value": "Absolute pardon, 2017",
+     "passageId": "NF-05·p1·¶5",
+     "quote": "On March 21, 2017, Governor Terry McAuliffe granted absolute pardons to all four men"
+    }
+   ]
+  },
+  {
+   "name": "Eric Wilson",
+   "role": "defendant (pardoned)",
+   "statementDocs": [
+    "NF-02"
+   ],
+   "claims": [
+    {
+     "topic": "Confession",
+     "value": "Confessed within months",
+     "passageId": "NF-02·p1·¶5",
+     "quote": "Derek Tice and Eric Wilson had also confessed"
+    },
+    {
+     "topic": "DNA comparison",
+     "value": "No match",
+     "passageId": "NF-03·p1·¶2",
+     "quote": "DNA recovered from the crime scene matched none of the four sailors"
+    },
+    {
+     "topic": "Acted alone?",
+     "value": "Described a group attack",
+     "passageId": "NF-02·p1·¶6",
+     "quote": "the number of alleged attackers grew"
+    },
+    {
+     "topic": "Outcome",
+     "value": "Rape conviction; absolute pardon, 2017",
+     "passageId": "NF-05·p1·¶4",
+     "quote": "Eric Wilson, who was convicted of rape but not murder"
+    }
+   ]
+  },
+  {
+   "name": "Omar Ballard",
+   "role": "alternative suspect (pleaded guilty 2000)",
+   "statementDocs": [
+    "NF-04"
+   ],
+   "claims": [
+    {
+     "topic": "Confession",
+     "value": "Confessed March 1999",
+     "passageId": "NF-04·p1·¶3",
+     "quote": "Ballard's DNA was found to match the DNA from the crime scene, and he confessed"
+    },
+    {
+     "topic": "DNA comparison",
+     "value": "Match",
+     "passageId": "NF-03·p1·¶3",
+     "quote": "The only DNA identified from the crime scene and the autopsy was later matched to Omar Ballard"
+    },
+    {
+     "topic": "Acted alone?",
+     "value": "Says he acted alone",
+     "passageId": "NF-04·p1·¶4",
+     "quote": "Ballard said he had acted alone"
+    },
+    {
+     "topic": "Outcome",
+     "value": "Pleaded guilty, 2000",
+     "passageId": "NF-04·p1·¶4",
+     "quote": "he pleaded guilty in 2000"
+    }
+   ]
+  },
+  {
+   "name": "Michelle Moore-Bosko",
+   "role": "victim",
+   "claims": []
+  },
+  {
+   "name": "Bill Bosko",
+   "role": "witness (found the victim)",
+   "claims": []
+  },
+  {
+   "name": "Tamika Taylor",
+   "role": "witness (neighbor)",
+   "claims": []
+  },
+  {
+   "name": "Robert Glenn Ford",
+   "role": "lead detective",
+   "claims": [
+    {
+     "topic": "Outcome",
+     "value": "Convicted 2010 (unrelated cases)",
+     "passageId": "NF-05·p1·¶2",
+     "quote": "convicted in federal court in 2010 of extortion and making false statements to the FBI in unrelated cases"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "Sailors' confessions",
+   "type": "object",
+   "role": "statement evidence",
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶3",
+     "quote": "After being told he had failed a polygraph examination, Williams confessed on July 9, 1997"
+    }
+   ]
+  },
+  {
+   "name": "Crime-scene DNA",
+   "type": "object",
+   "role": "physical evidence",
+   "refs": [
+    {
+     "passageId": "NF-03·p1·¶2",
+     "quote": "DNA recovered from the crime scene matched none of the four sailors"
+    }
+   ]
+  },
+  {
+   "name": "Crime scene",
+   "type": "object",
+   "role": "physical evidence",
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶6",
+     "quote": "the crime scene did not indicate a large number of assailants"
+    }
+   ]
+  },
+  {
+   "name": "Ballard's 1999 letter",
+   "type": "object",
+   "role": "document evidence",
+   "refs": [
+    {
+     "passageId": "NF-04·p1·¶2",
+     "quote": "wrote a letter in which he bragged that he had killed Moore-Bosko"
+    }
+   ]
+  },
+  {
+   "name": "2017 absolute pardons",
+   "type": "record",
+   "role": "outcome",
+   "refs": [
+    {
+     "passageId": "NF-05·p1·¶5",
+     "quote": "On March 21, 2017, Governor Terry McAuliffe granted absolute pardons to all four men"
+    }
+   ]
+  },
+  {
+   "name": "Norfolk apartment",
+   "type": "place",
+   "role": "location",
+   "refs": [
+    {
+     "passageId": "NF-01·p1·¶2",
+     "quote": "was raped and killed in her apartment in Norfolk, Virginia"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "date": "1997-07-07",
+   "dateText": "Jul 7, 1997",
+   "label": "Moore-Bosko killed",
+   "kind": "incident",
+   "lane": "report",
+   "passageId": "NF-01·p1·¶2",
+   "quote": "was raped and killed in her apartment in Norfolk, Virginia, on July 7, 1997"
+  },
+  {
+   "date": "1997-07-08",
+   "dateText": "Jul 8, 1997",
+   "label": "Body found by husband",
+   "kind": "other",
+   "lane": "witness",
+   "passageId": "NF-01·p1·¶3",
+   "quote": "found her body on July 8"
+  },
+  {
+   "date": "1997-07-09",
+   "dateText": "Jul 9, 1997",
+   "label": "Williams confesses",
+   "kind": "other",
+   "lane": "witness",
+   "passageId": "NF-02·p1·¶3",
+   "quote": "Williams confessed on July 9, 1997"
+  },
+  {
+   "date": "1999-03-15",
+   "dateText": "Mar 1999",
+   "label": "Ballard DNA match; confesses",
+   "kind": "other",
+   "lane": "report",
+   "passageId": "NF-04·p1·¶3",
+   "quote": "In March 1999, Ballard's DNA was found to match the DNA from the crime scene, and he confessed"
+  },
+  {
+   "date": "2000-06-01",
+   "dateText": "2000",
+   "label": "Ballard pleads guilty",
+   "kind": "other",
+   "lane": "report",
+   "passageId": "NF-04·p1·¶4",
+   "quote": "he pleaded guilty in 2000"
+  },
+  {
+   "date": "2009-08-06",
+   "dateText": "2009",
+   "label": "Conditional pardons",
+   "kind": "other",
+   "lane": "report",
+   "passageId": "NF-05·p1·¶3",
+   "quote": "In 2009, Virginia Governor Tim Kaine granted conditional pardons"
+  },
+  {
+   "date": "2010-10-01",
+   "dateText": "2010",
+   "label": "Detective Ford convicted (unrelated)",
+   "kind": "other",
+   "lane": "report",
+   "passageId": "NF-05·p1·¶2",
+   "quote": "convicted in federal court in 2010"
+  },
+  {
+   "date": "2017-03-21",
+   "dateText": "Mar 21, 2017",
+   "label": "Absolute pardons",
+   "kind": "other",
+   "lane": "report",
+   "passageId": "NF-05·p1·¶5",
+   "quote": "On March 21, 2017, Governor Terry McAuliffe granted absolute pardons to all four men"
+  }
+ ],
+ "relations": [
+  {
+   "source": "object:Sailors' confessions",
+   "target": "person:Danial Williams",
+   "label": "implicates",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶3",
+     "quote": "After being told he had failed a polygraph examination, Williams confessed on July 9, 1997"
+    }
+   ]
+  },
+  {
+   "source": "object:Crime-scene DNA",
+   "target": "person:Danial Williams",
+   "label": "no match",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-03·p1·¶2",
+     "quote": "DNA recovered from the crime scene matched none of the four sailors"
+    }
+   ]
+  },
+  {
+   "source": "record:2017 absolute pardons",
+   "target": "person:Danial Williams",
+   "label": "pardoned",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-05·p1·¶5",
+     "quote": "On March 21, 2017, Governor Terry McAuliffe granted absolute pardons to all four men"
+    }
+   ]
+  },
+  {
+   "source": "object:Sailors' confessions",
+   "target": "person:Joseph Dick Jr.",
+   "label": "implicates",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶4",
+     "quote": "giving an account that conflicted with both Williams's confession and the crime scene"
+    }
+   ]
+  },
+  {
+   "source": "object:Crime-scene DNA",
+   "target": "person:Joseph Dick Jr.",
+   "label": "no match",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-03·p1·¶2",
+     "quote": "DNA recovered from the crime scene matched none of the four sailors"
+    }
+   ]
+  },
+  {
+   "source": "record:2017 absolute pardons",
+   "target": "person:Joseph Dick Jr.",
+   "label": "pardoned",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-05·p1·¶5",
+     "quote": "On March 21, 2017, Governor Terry McAuliffe granted absolute pardons to all four men"
+    }
+   ]
+  },
+  {
+   "source": "object:Sailors' confessions",
+   "target": "person:Derek Tice",
+   "label": "implicates",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶5",
+     "quote": "Derek Tice and Eric Wilson had also confessed"
+    }
+   ]
+  },
+  {
+   "source": "object:Crime-scene DNA",
+   "target": "person:Derek Tice",
+   "label": "no match",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-03·p1·¶2",
+     "quote": "DNA recovered from the crime scene matched none of the four sailors"
+    }
+   ]
+  },
+  {
+   "source": "record:2017 absolute pardons",
+   "target": "person:Derek Tice",
+   "label": "pardoned",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-05·p1·¶5",
+     "quote": "On March 21, 2017, Governor Terry McAuliffe granted absolute pardons to all four men"
+    }
+   ]
+  },
+  {
+   "source": "object:Sailors' confessions",
+   "target": "person:Eric Wilson",
+   "label": "implicates",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶5",
+     "quote": "Derek Tice and Eric Wilson had also confessed"
+    }
+   ]
+  },
+  {
+   "source": "object:Crime-scene DNA",
+   "target": "person:Eric Wilson",
+   "label": "no match",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-03·p1·¶2",
+     "quote": "DNA recovered from the crime scene matched none of the four sailors"
+    }
+   ]
+  },
+  {
+   "source": "record:2017 absolute pardons",
+   "target": "person:Eric Wilson",
+   "label": "pardoned",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-05·p1·¶5",
+     "quote": "On March 21, 2017, Governor Terry McAuliffe granted absolute pardons to all four men"
+    }
+   ]
+  },
+  {
+   "source": "object:Crime-scene DNA",
+   "target": "person:Omar Ballard",
+   "label": "DNA match",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-04·p1·¶3",
+     "quote": "Ballard's DNA was found to match the DNA from the crime scene"
+    }
+   ]
+  },
+  {
+   "source": "object:Ballard's 1999 letter",
+   "target": "person:Omar Ballard",
+   "label": "bragged of the killing",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-04·p1·¶2",
+     "quote": "wrote a letter in which he bragged that he had killed Moore-Bosko"
+    }
+   ]
+  },
+  {
+   "source": "object:Crime scene",
+   "target": "object:Sailors' confessions",
+   "label": "few assailants indicated",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶6",
+     "quote": "the crime scene did not indicate a large number of assailants"
+    }
+   ]
+  },
+  {
+   "source": "person:Joseph Dick Jr.",
+   "target": "person:Danial Williams",
+   "label": "account conflicts with",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶4",
+     "quote": "giving an account that conflicted with both Williams's confession and the crime scene"
+    }
+   ]
+  },
+  {
+   "source": "person:Robert Glenn Ford",
+   "target": "person:Danial Williams",
+   "label": "interrogated",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶2",
+     "quote": "before Detective Robert Glenn Ford took over the interrogation"
+    }
+   ]
+  },
+  {
+   "source": "person:Robert Glenn Ford",
+   "target": "object:Sailors' confessions",
+   "label": "obtained",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶2",
+     "quote": "Detective Robert Glenn Ford took over the interrogation"
+    }
+   ]
+  },
+  {
+   "source": "person:Bill Bosko",
+   "target": "person:Michelle Moore-Bosko",
+   "label": "found her body",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-01·p1·¶3",
+     "quote": "found her body on July 8"
+    }
+   ]
+  },
+  {
+   "source": "person:Tamika Taylor",
+   "target": "person:Michelle Moore-Bosko",
+   "label": "with her that day",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-01·p1·¶5",
+     "quote": "said she had spent much of that day with Moore-Bosko"
+    }
+   ]
+  },
+  {
+   "source": "person:Omar Ballard",
+   "target": "person:Tamika Taylor",
+   "label": "known to a neighbor",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-04·p1·¶5",
+     "quote": "Ballard was known to a neighbor of the Boskos"
+    }
+   ]
+  },
+  {
+   "source": "person:Michelle Moore-Bosko",
+   "target": "place:Norfolk apartment",
+   "label": "killed in",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-01·p1·¶2",
+     "quote": "was raped and killed in her apartment in Norfolk, Virginia"
+    }
+   ]
+  },
+  {
+   "source": "person:Danial Williams",
+   "target": "place:Norfolk apartment",
+   "label": "lived nearby",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "NF-01·p1·¶6",
+     "quote": "a Navy sailor who lived nearby"
+    }
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "type": "DIFF",
+   "category": "contradiction",
+   "priority": "high",
+   "label": "FACT",
+   "title": "Confessions conflict with each other and the scene",
+   "explanation": "Dick's account conflicted with Williams's confession and the crime scene; as more men confessed the number of attackers grew, though the scene did not indicate many assailants.",
+   "question": "Which confession details are corroborated by physical evidence?",
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶4",
+     "quote": "giving an account that conflicted with both Williams's confession and the crime scene"
+    },
+    {
+     "passageId": "NF-02·p1·¶6",
+     "quote": "the crime scene did not indicate a large number of assailants"
+    }
+   ]
+  },
+  {
+   "type": "MISSING",
+   "category": "overlooked",
+   "priority": "high",
+   "label": "FACT",
+   "title": "Crime-scene DNA matched none of the four",
+   "explanation": "DNA from the scene matched none of the four sailors who confessed.",
+   "question": "What explains the absence of any physical link to the four?",
+   "refs": [
+    {
+     "passageId": "NF-03·p1·¶2",
+     "quote": "DNA recovered from the crime scene matched none of the four sailors"
+    }
+   ],
+   "data": {
+    "record": "DNA match to any of the four",
+    "citedIn": "NF-03",
+    "logs": [
+     "forensic results"
+    ]
+   }
+  },
+  {
+   "type": "LEAD",
+   "category": "alternative",
+   "priority": "high",
+   "label": "FACT",
+   "title": "A lone attacker: Omar Ballard",
+   "explanation": "Ballard's DNA matched the scene, he confessed, said he acted alone and pleaded guilty in 2000.",
+   "question": "Does a single-attacker account fit all physical evidence?",
+   "refs": [
+    {
+     "passageId": "NF-03·p1·¶3",
+     "quote": "The only DNA identified from the crime scene and the autopsy was later matched to Omar Ballard"
+    },
+    {
+     "passageId": "NF-04·p1·¶4",
+     "quote": "Ballard said he had acted alone, and he pleaded guilty in 2000"
+    }
+   ]
+  },
+  {
+   "type": "LEAD",
+   "category": "overlooked",
+   "priority": "medium",
+   "label": "FACT",
+   "title": "Ballard's earlier attacks in 1997",
+   "explanation": "Ballard was imprisoned for attacks on two other women in 1997 and was known to a neighbor of the Boskos.",
+   "question": "Were nearby violent offenses compared with this crime during the investigation?",
+   "refs": [
+    {
+     "passageId": "NF-04·p1·¶2",
+     "quote": "then in prison for attacks on two other women in 1997"
+    },
+    {
+     "passageId": "NF-04·p1·¶5",
+     "quote": "Ballard was known to a neighbor of the Boskos"
+    }
+   ]
+  },
+  {
+   "type": "LEAD",
+   "category": "unresolved",
+   "priority": "medium",
+   "label": "DISPUTED",
+   "title": "Did Ballard act with the four sailors?",
+   "explanation": "Prosecutors argued Ballard acted together with the four; Ballard said he acted alone and no DNA linked the four.",
+   "question": "Is a joint-attack theory supported by anything other than the confessions?",
+   "refs": [
+    {
+     "passageId": "NF-06·p1·¶2",
+     "quote": "arguing that Ballard had acted together with them"
+    },
+    {
+     "passageId": "NF-04·p1·¶4",
+     "quote": "Ballard said he had acted alone"
+    }
+   ]
+  },
+  {
+   "type": "LEAD",
+   "category": "unresolved",
+   "priority": "medium",
+   "label": "FACT",
+   "title": "Lead detective later convicted (unrelated)",
+   "explanation": "Detective Ford, who obtained the confessions, was convicted in 2010 of extortion and making false statements to the FBI in unrelated cases.",
+   "question": "How should the reviewer weigh confessions obtained by this detective?",
+   "refs": [
+    {
+     "passageId": "NF-05·p1·¶2",
+     "quote": "Detective Robert Glenn Ford was convicted in federal court in 2010 of extortion and making false statements to the FBI in unrelated cases"
+    }
+   ]
+  },
+  {
+   "type": "LEAD",
+   "category": "unresolved",
+   "priority": "low",
+   "label": "HYPOTHESIS",
+   "title": "Polygraph claim preceded first confession",
+   "explanation": "Illustrative analysis: Williams confessed after many hours of questioning and after being told he had failed a polygraph. A reviewer may want to examine how these conditions bear on reliability.",
+   "question": "What was said during the hours before the confession?",
+   "refs": [
+    {
+     "passageId": "NF-02·p1·¶2",
+     "quote": "Danial Williams was questioned for about eight hours"
+    },
+    {
+     "passageId": "NF-02·p1·¶3",
+     "quote": "After being told he had failed a polygraph examination, Williams confessed"
+    }
+   ]
+  }
+ ]
+}

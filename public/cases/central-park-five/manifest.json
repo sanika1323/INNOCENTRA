@@ -1,0 +1,847 @@
+{
+ "version": 2,
+ "id": "central-park-five",
+ "title": "The Central Park Five",
+ "caseRef": "People v. McCray et al. (1990)",
+ "caseType": "sexual_assault",
+ "kind": "historical",
+ "jurisdiction": "New York County, NY",
+ "year": "1989",
+ "location": "New York City",
+ "tagline": "Five confessions. One DNA profile. None of them matched.",
+ "synopsis": "Five teenagers were convicted of the 1989 attack on a jogger in Central Park on the strength of their statements. In 2002 another man's confession and DNA match led to the convictions being vacated.",
+ "outcome": "Convictions vacated, 2002",
+ "theme": "park",
+ "featured": true,
+ "disclaimer": "Educational demonstration based on the public historical record. The documents are summaries written for INNOCENTRA, not original case files. INNOCENTRA did not process the real investigation; findings marked AI hypothesis are illustrative.",
+ "sources": [
+  {
+   "title": "Central Park jogger case — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Central_Park_jogger_case"
+  },
+  {
+   "title": "Innocence Project — Yusef Salaam",
+   "url": "https://innocenceproject.org/?p=958"
+  },
+  {
+   "title": "HISTORY — The Central Park Five",
+   "url": "https://www.history.com/articles/central-park-five"
+  }
+ ],
+ "workingTheory": "1989 prosecution theory: the five teenagers, part of a larger group in the park that night, attacked and raped the jogger, as described in their statements.",
+ "documents": [
+  "CP-01.txt",
+  "CP-02.txt",
+  "CP-03.txt",
+  "CP-04.txt",
+  "CP-05.txt"
+ ],
+ "people": [
+  {
+   "name": "Antron McCray",
+   "role": "defendant (exonerated)",
+   "statementDocs": [
+    "CP-02"
+   ],
+   "claims": [
+    {
+     "topic": "Recorded statement",
+     "value": "Videotaped, parent present",
+     "passageId": "CP-02·p1·¶4",
+     "quote": "Antron McCray, Kevin Richardson and Raymond Santana gave videotaped statements in the presence of a parent"
+    },
+    {
+     "topic": "DNA comparison",
+     "value": "No match",
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    },
+    {
+     "topic": "Account of the attack",
+     "value": "Implicated in police statements; later said coerced",
+     "passageId": "CP-05·p1·¶4",
+     "quote": "The five have consistently said that their statements were coerced and false"
+    },
+    {
+     "topic": "Conviction",
+     "value": "Vacated Dec 19, 2002",
+     "passageId": "CP-04·p1·¶6",
+     "quote": "on December 19, 2002, a New York Supreme Court justice vacated them"
+    }
+   ]
+  },
+  {
+   "name": "Kevin Richardson",
+   "role": "defendant (exonerated)",
+   "statementDocs": [
+    "CP-02"
+   ],
+   "claims": [
+    {
+     "topic": "Recorded statement",
+     "value": "Videotaped, parent present",
+     "passageId": "CP-02·p1·¶4",
+     "quote": "Antron McCray, Kevin Richardson and Raymond Santana gave videotaped statements in the presence of a parent"
+    },
+    {
+     "topic": "Detained April 19",
+     "value": "~10:15 p.m.",
+     "passageId": "CP-01·p1·¶4",
+     "quote": "police detained several teenagers near the park, including Raymond Santana and Kevin Richardson"
+    },
+    {
+     "topic": "DNA comparison",
+     "value": "No match",
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    },
+    {
+     "topic": "Account of the attack",
+     "value": "Implicated in police statements; later said coerced",
+     "passageId": "CP-05·p1·¶4",
+     "quote": "The five have consistently said that their statements were coerced and false"
+    },
+    {
+     "topic": "Conviction",
+     "value": "Vacated Dec 19, 2002",
+     "passageId": "CP-04·p1·¶6",
+     "quote": "on December 19, 2002, a New York Supreme Court justice vacated them"
+    }
+   ]
+  },
+  {
+   "name": "Yusef Salaam",
+   "role": "defendant (exonerated)",
+   "statementDocs": [
+    "CP-02"
+   ],
+   "claims": [
+    {
+     "topic": "Recorded statement",
+     "value": "Oral only; not signed or videotaped",
+     "passageId": "CP-02·p1·¶6",
+     "quote": "made an oral statement to detectives but did not sign a written statement or give a videotaped statement"
+    },
+    {
+     "topic": "DNA comparison",
+     "value": "No match",
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    },
+    {
+     "topic": "Account of the attack",
+     "value": "Implicated in police statements; later said coerced",
+     "passageId": "CP-05·p1·¶4",
+     "quote": "The five have consistently said that their statements were coerced and false"
+    },
+    {
+     "topic": "Conviction",
+     "value": "Vacated Dec 19, 2002",
+     "passageId": "CP-04·p1·¶6",
+     "quote": "on December 19, 2002, a New York Supreme Court justice vacated them"
+    }
+   ]
+  },
+  {
+   "name": "Raymond Santana",
+   "role": "defendant (exonerated)",
+   "statementDocs": [
+    "CP-02"
+   ],
+   "claims": [
+    {
+     "topic": "Recorded statement",
+     "value": "Videotaped, parent present",
+     "passageId": "CP-02·p1·¶4",
+     "quote": "Antron McCray, Kevin Richardson and Raymond Santana gave videotaped statements in the presence of a parent"
+    },
+    {
+     "topic": "Detained April 19",
+     "value": "~10:15 p.m.",
+     "passageId": "CP-01·p1·¶4",
+     "quote": "police detained several teenagers near the park, including Raymond Santana and Kevin Richardson"
+    },
+    {
+     "topic": "DNA comparison",
+     "value": "No match",
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    },
+    {
+     "topic": "Account of the attack",
+     "value": "Implicated in police statements; later said coerced",
+     "passageId": "CP-05·p1·¶4",
+     "quote": "The five have consistently said that their statements were coerced and false"
+    },
+    {
+     "topic": "Conviction",
+     "value": "Vacated Dec 19, 2002",
+     "passageId": "CP-04·p1·¶6",
+     "quote": "on December 19, 2002, a New York Supreme Court justice vacated them"
+    }
+   ]
+  },
+  {
+   "name": "Korey Wise",
+   "role": "defendant (exonerated)",
+   "statementDocs": [
+    "CP-02"
+   ],
+   "claims": [
+    {
+     "topic": "Recorded statement",
+     "value": "Statements without parent or lawyer",
+     "passageId": "CP-02·p1·¶5",
+     "quote": "Korey Wise made several statements without a parent, guardian or lawyer present"
+    },
+    {
+     "topic": "DNA comparison",
+     "value": "No match",
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    },
+    {
+     "topic": "Account of the attack",
+     "value": "Implicated in police statements; later said coerced",
+     "passageId": "CP-05·p1·¶4",
+     "quote": "The five have consistently said that their statements were coerced and false"
+    },
+    {
+     "topic": "Conviction",
+     "value": "Vacated Dec 19, 2002",
+     "passageId": "CP-04·p1·¶6",
+     "quote": "on December 19, 2002, a New York Supreme Court justice vacated them"
+    }
+   ]
+  },
+  {
+   "name": "Matias Reyes",
+   "role": "alternative suspect (confessed 2002)",
+   "statementDocs": [
+    "CP-04"
+   ],
+   "claims": [
+    {
+     "topic": "DNA comparison",
+     "value": "Match",
+     "passageId": "CP-03·p1·¶5",
+     "quote": "the DNA profile from the rape kit and from a sock found at the scene matched Matias Reyes"
+    },
+    {
+     "topic": "Account of the attack",
+     "value": "Says he acted alone",
+     "passageId": "CP-04·p1·¶2",
+     "quote": "confessed that he alone had attacked and raped the jogger"
+    }
+   ]
+  },
+  {
+   "name": "Trisha Meili",
+   "role": "victim",
+   "claims": []
+  },
+  {
+   "name": "Linda Fairstein",
+   "role": "former prosecutor",
+   "claims": [
+    {
+     "topic": "Position in 2002",
+     "value": "DNA did not exonerate the five (disputed)",
+     "passageId": "CP-05·p1·¶2",
+     "quote": "publicly maintained in 2002 that Reyes's DNA did not exonerate the five"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "Videotaped statements",
+   "type": "object",
+   "role": "statement evidence",
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶3",
+     "quote": "Videotaped statements began on April 21"
+    }
+   ]
+  },
+  {
+   "name": "Rape-kit DNA",
+   "type": "object",
+   "role": "physical evidence",
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    }
+   ]
+  },
+  {
+   "name": "Hair evidence",
+   "type": "object",
+   "role": "physical evidence",
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶4",
+     "quote": "the hairs were not related to the victim or the crime"
+    }
+   ]
+  },
+  {
+   "name": "Reyes confession (2002)",
+   "type": "object",
+   "role": "statement evidence",
+   "refs": [
+    {
+     "passageId": "CP-04·p1·¶2",
+     "quote": "confessed that he alone had attacked and raped the jogger"
+    }
+   ]
+  },
+  {
+   "name": "2002 DA reinvestigation",
+   "type": "record",
+   "role": "official review",
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶7",
+     "quote": "found that the statements differed from one another on almost every major detail of the attack"
+    }
+   ]
+  },
+  {
+   "name": "1990 convictions",
+   "type": "record",
+   "role": "court outcome",
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶9",
+     "quote": "at which all five were convicted"
+    }
+   ]
+  },
+  {
+   "name": "Central Park",
+   "type": "place",
+   "role": "location",
+   "refs": [
+    {
+     "passageId": "CP-01·p1·¶2",
+     "quote": "entered Central Park from the Harlem side"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "date": "1989-04-20",
+   "dateText": "Apr 20, 1989 (early hours)",
+   "label": "Jogger found",
+   "kind": "other",
+   "lane": "report",
+   "passageId": "CP-01·p1·¶5",
+   "quote": "was found severely beaten and raped in a wooded area of the park in the early hours of April 20"
+  },
+  {
+   "date": "1989-04-21",
+   "dateText": "Apr 21, 1989",
+   "label": "Videotaped statements begin",
+   "kind": "other",
+   "lane": "witness",
+   "passageId": "CP-02·p1·¶3",
+   "quote": "Videotaped statements began on April 21"
+  },
+  {
+   "date": "1990-08-18",
+   "dateText": "1990",
+   "label": "Convictions at trial",
+   "kind": "other",
+   "lane": "report",
+   "passageId": "CP-02·p1·¶9",
+   "quote": "The statements were the central evidence at the 1990 trials, at which all five were convicted"
+  },
+  {
+   "date": "2002-01-15",
+   "dateText": "2002",
+   "label": "Reyes confesses; DNA match",
+   "kind": "other",
+   "lane": "witness",
+   "passageId": "CP-04·p1·¶2",
+   "quote": "In 2002, Matias Reyes"
+  },
+  {
+   "date": "2002-12-19",
+   "dateText": "Dec 19, 2002",
+   "label": "Convictions vacated",
+   "kind": "other",
+   "lane": "report",
+   "passageId": "CP-04·p1·¶6",
+   "quote": "on December 19, 2002, a New York Supreme Court justice vacated them"
+  },
+  {
+   "date": "2014-06-26",
+   "dateText": "2014",
+   "label": "Civil settlement (~$41M)",
+   "kind": "other",
+   "lane": "report",
+   "passageId": "CP-05·p1·¶5",
+   "quote": "In 2014, New York City settled the five men's civil lawsuit for about $41 million"
+  }
+ ],
+ "relations": [
+  {
+   "source": "object:Videotaped statements",
+   "target": "person:Antron McCray",
+   "label": "implicates",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶4",
+     "quote": "Antron McCray, Kevin Richardson and Raymond Santana gave videotaped statements in the presence of a parent"
+    }
+   ]
+  },
+  {
+   "source": "object:Videotaped statements",
+   "target": "person:Kevin Richardson",
+   "label": "implicates",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶4",
+     "quote": "Antron McCray, Kevin Richardson and Raymond Santana gave videotaped statements in the presence of a parent"
+    }
+   ]
+  },
+  {
+   "source": "object:Videotaped statements",
+   "target": "person:Raymond Santana",
+   "label": "implicates",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶4",
+     "quote": "Antron McCray, Kevin Richardson and Raymond Santana gave videotaped statements in the presence of a parent"
+    }
+   ]
+  },
+  {
+   "source": "object:Videotaped statements",
+   "target": "person:Korey Wise",
+   "label": "implicates",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶5",
+     "quote": "Korey Wise made several statements without a parent, guardian or lawyer present"
+    }
+   ]
+  },
+  {
+   "source": "person:Yusef Salaam",
+   "target": "object:Videotaped statements",
+   "label": "oral statement only",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶6",
+     "quote": "made an oral statement to detectives but did not sign a written statement or give a videotaped statement"
+    }
+   ]
+  },
+  {
+   "source": "object:Rape-kit DNA",
+   "target": "person:Antron McCray",
+   "label": "no match",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    }
+   ]
+  },
+  {
+   "source": "object:Rape-kit DNA",
+   "target": "person:Kevin Richardson",
+   "label": "no match",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    }
+   ]
+  },
+  {
+   "source": "object:Rape-kit DNA",
+   "target": "person:Yusef Salaam",
+   "label": "no match",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    }
+   ]
+  },
+  {
+   "source": "object:Rape-kit DNA",
+   "target": "person:Raymond Santana",
+   "label": "no match",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    }
+   ]
+  },
+  {
+   "source": "object:Rape-kit DNA",
+   "target": "person:Korey Wise",
+   "label": "no match",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    }
+   ]
+  },
+  {
+   "source": "object:Rape-kit DNA",
+   "target": "person:Matias Reyes",
+   "label": "DNA match (2002)",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶5",
+     "quote": "the DNA profile from the rape kit and from a sock found at the scene matched Matias Reyes"
+    }
+   ]
+  },
+  {
+   "source": "object:Reyes confession (2002)",
+   "target": "person:Matias Reyes",
+   "label": "says he acted alone",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-04·p1·¶2",
+     "quote": "confessed that he alone had attacked and raped the jogger"
+    }
+   ]
+  },
+  {
+   "source": "person:Matias Reyes",
+   "target": "place:Central Park",
+   "label": "similar attack days earlier",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-04·p1·¶4",
+     "quote": "Reyes had committed a similar attack on another woman near the park days earlier in April 1989"
+    }
+   ]
+  },
+  {
+   "source": "object:Hair evidence",
+   "target": "person:Trisha Meili",
+   "label": "not related to victim (mtDNA)",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶4",
+     "quote": "the hairs were not related to the victim or the crime"
+    }
+   ]
+  },
+  {
+   "source": "person:Trisha Meili",
+   "target": "place:Central Park",
+   "label": "attacked in",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-01·p1·¶5",
+     "quote": "was found severely beaten and raped in a wooded area of the park"
+    }
+   ]
+  },
+  {
+   "source": "person:Raymond Santana",
+   "target": "place:Central Park",
+   "label": "detained ~10:15 p.m.",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-01·p1·¶4",
+     "quote": "police detained several teenagers near the park, including Raymond Santana and Kevin Richardson"
+    }
+   ]
+  },
+  {
+   "source": "person:Kevin Richardson",
+   "target": "place:Central Park",
+   "label": "detained ~10:15 p.m.",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-01·p1·¶4",
+     "quote": "police detained several teenagers near the park, including Raymond Santana and Kevin Richardson"
+    }
+   ]
+  },
+  {
+   "source": "record:2002 DA reinvestigation",
+   "target": "object:Videotaped statements",
+   "label": "statements differ on major details",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶7",
+     "quote": "the statements differed from one another on almost every major detail of the attack"
+    }
+   ]
+  },
+  {
+   "source": "record:2002 DA reinvestigation",
+   "target": "record:1990 convictions",
+   "label": "recommended vacating",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-04·p1·¶6",
+     "quote": "recommended that the convictions be vacated"
+    }
+   ]
+  },
+  {
+   "source": "object:Videotaped statements",
+   "target": "record:1990 convictions",
+   "label": "central evidence for",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶9",
+     "quote": "The statements were the central evidence at the 1990 trials"
+    }
+   ]
+  },
+  {
+   "source": "person:Linda Fairstein",
+   "target": "object:Videotaped statements",
+   "label": "relied on (disputed position)",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "CP-05·p1·¶2",
+     "quote": "pointing to their own statements"
+    }
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "type": "DIFF",
+   "category": "contradiction",
+   "priority": "high",
+   "label": "FACT",
+   "title": "Statements contradict each other on core details",
+   "explanation": "The 2002 reinvestigation found the five statements differed on who started the attack, who struck the victim, the weapons used and the timing.",
+   "question": "Which details, if any, are corroborated by independent evidence?",
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶7",
+     "quote": "the statements differed from one another on almost every major detail of the attack, including who started it, who struck the victim, what weapons were used and when it happened"
+    },
+    {
+     "passageId": "CP-02·p1·¶8",
+     "quote": "the statements were inconsistent with some of the physical evidence"
+    }
+   ]
+  },
+  {
+   "type": "MISSING",
+   "category": "overlooked",
+   "priority": "high",
+   "label": "FACT",
+   "title": "DNA excluded all five defendants",
+   "explanation": "Semen recovered from the victim did not match any of the five at the time of the 1990 trials.",
+   "question": "Why did a DNA exclusion not prompt a search for another attacker?",
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶2",
+     "quote": "did not match semen recovered from the victim to any of the five defendants"
+    }
+   ],
+   "data": {
+    "record": "DNA match to any defendant",
+    "citedIn": "CP-03",
+    "logs": [
+     "trial evidence"
+    ]
+   }
+  },
+  {
+   "type": "LEAD",
+   "category": "alternative",
+   "priority": "high",
+   "label": "FACT",
+   "title": "A single attacker: Matias Reyes",
+   "explanation": "Reyes confessed in 2002 that he acted alone; his DNA matched the scene evidence and he described specific details.",
+   "question": "Does the lone-attacker explanation account for all physical evidence?",
+   "refs": [
+    {
+     "passageId": "CP-04·p1·¶2",
+     "quote": "confessed that he alone had attacked and raped the jogger"
+    },
+    {
+     "passageId": "CP-04·p1·¶3",
+     "quote": "His DNA matched the evidence recovered at the scene, and he described specific details of the attack"
+    }
+   ]
+  },
+  {
+   "type": "LEAD",
+   "category": "overlooked",
+   "priority": "high",
+   "label": "FACT",
+   "title": "Similar attack days earlier was not connected",
+   "explanation": "Reyes attacked another woman near the park days earlier; police had his name on file but did not link him to this case.",
+   "question": "Were other recent attacks in the area compared with this one?",
+   "refs": [
+    {
+     "passageId": "CP-04·p1·¶4",
+     "quote": "Reyes had committed a similar attack on another woman near the park days earlier in April 1989"
+    },
+    {
+     "passageId": "CP-04·p1·¶5",
+     "quote": "Police had Reyes's name on file but did not connect him to the attack on the jogger at the time"
+    }
+   ]
+  },
+  {
+   "type": "MISSING",
+   "category": "overlooked",
+   "priority": "medium",
+   "label": "FACT",
+   "title": "No eyewitness to the attack on the jogger",
+   "explanation": "No eyewitness identified any of the five as taking part in the attack.",
+   "question": "What evidence besides the statements placed the five at the attack?",
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶3",
+     "quote": "No eyewitness identified any of the five as taking part in the attack on the jogger"
+    }
+   ],
+   "data": {
+    "record": "Eyewitness identification",
+    "citedIn": "CP-03",
+    "logs": [
+     "trial evidence"
+    ]
+   }
+  },
+  {
+   "type": "DIFF",
+   "category": "contradiction",
+   "priority": "medium",
+   "label": "FACT",
+   "title": "Hair evidence later shown unrelated",
+   "explanation": "Hair presented at trial was later shown by mitochondrial DNA testing not to be related to the victim or the crime.",
+   "question": "How much weight did the hair evidence carry at trial?",
+   "refs": [
+    {
+     "passageId": "CP-03·p1·¶4",
+     "quote": "Hair evidence was presented at trial; later mitochondrial DNA testing showed that the hairs were not related to the victim or the crime"
+    }
+   ]
+  },
+  {
+   "type": "LEAD",
+   "category": "unresolved",
+   "priority": "medium",
+   "label": "DISPUTED",
+   "title": "Did the five take part alongside Reyes?",
+   "explanation": "Some former prosecutors and a 2003 NYPD-commissioned report argued the five may have participated; the five and Reyes say otherwise.",
+   "question": "Is any participation theory supported by physical evidence rather than the statements alone?",
+   "refs": [
+    {
+     "passageId": "CP-05·p1·¶2",
+     "quote": "publicly maintained in 2002 that Reyes's DNA did not exonerate the five"
+    },
+    {
+     "passageId": "CP-05·p1·¶3",
+     "quote": "argued that the five may have taken part in the attack alongside Reyes"
+    },
+    {
+     "passageId": "CP-05·p1·¶4",
+     "quote": "Reyes has maintained that he acted alone"
+    }
+   ]
+  },
+  {
+   "type": "LEAD",
+   "category": "unresolved",
+   "priority": "medium",
+   "label": "HYPOTHESIS",
+   "title": "Long unrecorded questioning preceded statements",
+   "explanation": "Illustrative analysis: statements were recorded only after at least seven hours of unrecorded interrogation, and one teenager had no adult present. A reviewer may want to assess how this bears on reliability.",
+   "question": "What happened during the unrecorded hours?",
+   "refs": [
+    {
+     "passageId": "CP-02·p1·¶3",
+     "quote": "after unrecorded interrogations during which the suspects had been in custody for at least seven hours"
+    },
+    {
+     "passageId": "CP-02·p1·¶5",
+     "quote": "Korey Wise made several statements without a parent, guardian or lawyer present"
+    }
+   ]
+  }
+ ]
+}

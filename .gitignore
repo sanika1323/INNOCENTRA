@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+test-results
+.firebase
+dist-e2e
+screenshots
+innocentra-ui-update.tar.gz
+innocentra-ui-v3.tar.gz
+innocentra-ui-v4.tar.gz
+innocentra-ai.tar.gz
+innocentra-ui-v5.tar.gz
+innocentra-ui-v6.tar.gz

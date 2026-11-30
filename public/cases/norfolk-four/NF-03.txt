@@ -1,0 +1,11 @@
+CODE: NF-03
+TITLE: Forensic evidence
+KIND: forensic_summary
+AUTHOR: INNOCENTRA educational summary (public record)
+BASIS: established
+---
+This is an educational summary written for INNOCENTRA. It paraphrases published accounts of the public record and is not an original case document.
+
+DNA recovered from the crime scene matched none of the four sailors.
+
+The only DNA identified from the crime scene and the autopsy was later matched to Omar Ballard.

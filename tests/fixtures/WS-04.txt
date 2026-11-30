@@ -1,0 +1,9 @@
+CODE: WS-04
+TITLE: Witness Statement — test upload
+KIND: witness_statement
+AUTHOR: Test Witness
+DATE: 2026-03-11
+---
+I heard the robbery happen around 9:41 PM from across the street.
+
+A white van was parked outside the store.

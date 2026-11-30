@@ -1,0 +1,13 @@
+CODE: FS-01
+TITLE: Forensic Summary — Latent Print Examination
+KIND: forensic_summary
+AUTHOR: Millbrook County Laboratory, Latent Print Unit
+DATE: 2026-03-17
+---
+One latent print lift from the counter surface at Harbor Street Market was received for examination.
+
+The lift was compared with the known prints of Jordan Pike on file.
+
+Result: inconclusive. The lift does not contain sufficient ridge detail for an identification or an exclusion.
+
+No further comparison is possible with the submitted lift.

@@ -1,0 +1,41 @@
+rules_version = '2';
+// INNOCENTRA — least-privilege rules. Firestore stores case METADATA and reviewer decisions only;
+// case text never leaves the reviewer's device. Decisions and audit entries are append-only.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owner(caseId) {
+      return get(/databases/$(database)/documents/cases/$(caseId)).data.ownerId == request.auth.uid;
+    }
+
+    match /cases/{caseId} {
+      allow read: if signedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerId','title','caseRef','caseType','isSynthetic','docCount','updatedAt']);
+      allow update: if signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.keys().hasOnly(['ownerId','title','caseRef','caseType','isSynthetic','docCount','updatedAt']);
+      allow delete: if false;
+
+      match /decisions/{decisionId} {
+        allow read: if signedIn() && owner(caseId);
+        allow create: if signedIn() && owner(caseId)
+          && request.resource.data.reviewerId == request.auth.uid
+          && request.resource.data.decision in ['confirmed','rejected','needs_review','resolved','undo','flagged','unflagged','note']
+          && request.resource.data.targetType in ['finding','edge']
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /audit/{entryId} {
+        allow read: if signedIn() && owner(caseId);
+        allow create: if signedIn() && owner(caseId)
+          && request.resource.data.actorId == request.auth.uid
+          && request.resource.data.at == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

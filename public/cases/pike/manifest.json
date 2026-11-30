@@ -1,0 +1,276 @@
+{
+ "id": "pike",
+ "title": "State v. Jordan Pike",
+ "caseRef": "MC-2026-0308",
+ "caseType": "robbery",
+ "jurisdiction": "Millbrook County (fictional, US)",
+ "isSynthetic": true,
+ "workingTheory": "The prosecution's working theory is that Jordan Pike entered Harbor Street Market at about 9:40 PM, took cash from the register and left on foot toward Fifth Avenue, where he was located at 22:31.",
+ "documents": [
+  "IR-01.txt",
+  "WS-01.txt",
+  "WS-02.txt",
+  "911-01.txt",
+  "FS-01.txt",
+  "DL-01.txt"
+ ],
+ "version": 2,
+ "kind": "fictional",
+ "year": "2026",
+ "location": "Millbrook County (fictional)",
+ "tagline": "Two witnesses. Thirty minutes apart. One recording nobody disclosed.",
+ "synopsis": "A fictional convenience-store robbery built to demonstrate time conflicts, a missing recording and an unexplained vehicle.",
+ "outcome": "Fictional demo case",
+ "theme": "street",
+ "featured": true,
+ "disclaimer": "Fictional, synthetic case created for demonstration. Any resemblance to real people or events is coincidental.",
+ "sources": [],
+ "people": [
+  {
+   "name": "Dana Whitfield",
+   "role": "witness (store clerk)",
+   "statementDocs": [
+    "WS-01",
+    "911-01"
+   ],
+   "claims": [
+    {
+     "topic": "Incident time",
+     "value": "Around 9:40 PM",
+     "passageId": "WS-01·p1·¶2",
+     "quote": "Around 9:40 PM a man came in"
+    },
+    {
+     "topic": "Jacket",
+     "value": "Dark green, hooded",
+     "passageId": "WS-01·p1·¶3",
+     "quote": "He was wearing a dark green hooded jacket with the hood up"
+    },
+    {
+     "topic": "Vehicles",
+     "value": "Saw no cars",
+     "passageId": "WS-01·p1·¶5",
+     "quote": "I did not see any cars outside"
+    },
+    {
+     "topic": "Direction",
+     "value": "Toward Fifth Avenue",
+     "passageId": "WS-01·p1·¶4",
+     "quote": "turned right, toward Fifth Avenue"
+    }
+   ]
+  },
+  {
+   "name": "Luis Ortega",
+   "role": "witness (passer-by)",
+   "statementDocs": [
+    "WS-02"
+   ],
+   "claims": [
+    {
+     "topic": "Incident time",
+     "value": "Maybe 10:10",
+     "passageId": "WS-02·p1·¶2",
+     "quote": "just after ten, maybe 10:10"
+    },
+    {
+     "topic": "Vehicles",
+     "value": "Grey pickup idling, lights off",
+     "passageId": "WS-02·p1·¶5",
+     "quote": "There was a grey pickup truck idling at the far end of the lot with its lights off"
+    },
+    {
+     "topic": "Direction",
+     "value": "Toward Fifth Avenue",
+     "passageId": "WS-02·p1·¶3",
+     "quote": "walked toward Fifth Avenue"
+    }
+   ]
+  },
+  {
+   "name": "Officer R. Alvarez",
+   "role": "investigating officer",
+   "statementDocs": [
+    "IR-01"
+   ],
+   "claims": [
+    {
+     "topic": "Jacket",
+     "value": "Black (as recorded)",
+     "passageId": "IR-01·p1·¶3",
+     "quote": "wearing a black jacket and dark jeans"
+    },
+    {
+     "topic": "Recordings",
+     "value": "Reviewed Unit 14 dashcam",
+     "passageId": "IR-01·p1·¶6",
+     "quote": "I reviewed the Unit 14 dashcam recording"
+    }
+   ]
+  },
+  {
+   "name": "Jordan Pike",
+   "role": "defendant",
+   "claims": [
+    {
+     "topic": "Located",
+     "value": "22:31, Harbor St & Fifth Ave",
+     "passageId": "IR-01·p1·¶4",
+     "quote": "At 22:31 hours officers located Jordan Pike near the corner of Harbor Street and Fifth Avenue"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "Grey pickup truck",
+   "type": "object",
+   "role": "unidentified vehicle",
+   "refs": [
+    {
+     "passageId": "WS-02·p1·¶5",
+     "quote": "There was a grey pickup truck idling at the far end of the lot"
+    }
+   ]
+  },
+  {
+   "name": "Unit 14 dashcam recording",
+   "type": "record",
+   "role": "referenced, not disclosed",
+   "refs": [
+    {
+     "passageId": "IR-01·p1·¶6",
+     "quote": "I reviewed the Unit 14 dashcam recording"
+    }
+   ]
+  },
+  {
+   "name": "Latent print lift",
+   "type": "object",
+   "role": "physical evidence",
+   "refs": [
+    {
+     "passageId": "FS-01·p1·¶3",
+     "quote": "Result: inconclusive"
+    }
+   ]
+  },
+  {
+   "name": "Harbor Street Market",
+   "type": "place",
+   "role": "location",
+   "refs": [
+    {
+     "passageId": "IR-01·p1·¶1",
+     "quote": "Harbor Street Market, 412 Harbor Street"
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "source": "object:Grey pickup truck",
+   "target": "person:Luis Ortega",
+   "label": "seen only by",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "WS-02·p1·¶5",
+     "quote": "There was a grey pickup truck idling at the far end of the lot"
+    }
+   ]
+  },
+  {
+   "source": "record:Unit 14 dashcam recording",
+   "target": "doc:DL-01",
+   "label": "absent from",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "IR-01·p1·¶6",
+     "quote": "I reviewed the Unit 14 dashcam recording"
+    }
+   ]
+  },
+  {
+   "source": "person:Officer R. Alvarez",
+   "target": "record:Unit 14 dashcam recording",
+   "label": "reviewed",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "IR-01·p1·¶6",
+     "quote": "I reviewed the Unit 14 dashcam recording"
+    }
+   ]
+  },
+  {
+   "source": "object:Latent print lift",
+   "target": "person:Jordan Pike",
+   "label": "inconclusive comparison",
+   "kind": "neutral",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "FS-01·p1·¶2",
+     "quote": "The lift was compared with the known prints of Jordan Pike on file"
+    }
+   ]
+  },
+  {
+   "source": "person:Jordan Pike",
+   "target": "place:Harbor Street Market",
+   "label": "located nearby at 22:31",
+   "kind": "supports",
+   "provenance": "documented",
+   "directed": true,
+   "refs": [
+    {
+     "passageId": "IR-01·p1·¶4",
+     "quote": "officers located Jordan Pike near the corner of Harbor Street and Fifth Avenue"
+    }
+   ]
+  },
+  {
+   "source": "person:Dana Whitfield",
+   "target": "person:Officer R. Alvarez",
+   "label": "jacket colour differs",
+   "kind": "contradicts",
+   "provenance": "documented",
+   "directed": false,
+   "refs": [
+    {
+     "passageId": "WS-01·p1·¶3",
+     "quote": "dark green hooded jacket"
+    },
+    {
+     "passageId": "IR-01·p1·¶3",
+     "quote": "wearing a black jacket"
+    }
+   ]
+  },
+  {
+   "source": "person:Jordan Pike",
+   "target": "object:Grey pickup truck",
+   "label": "possible alternative lead",
+   "kind": "contradicts",
+   "provenance": "illustrative",
+   "directed": false,
+   "refs": [
+    {
+     "passageId": "WS-02·p1·¶5",
+     "quote": "nobody got out"
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "findings": []
+}

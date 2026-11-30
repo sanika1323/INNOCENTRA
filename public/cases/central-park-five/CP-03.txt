@@ -1,0 +1,15 @@
+CODE: CP-03
+TITLE: Forensic evidence
+KIND: forensic_summary
+AUTHOR: INNOCENTRA educational summary (public record)
+BASIS: established
+---
+This is an educational summary written for INNOCENTRA. It paraphrases published accounts of the public record and is not an original case document.
+
+DNA testing available at the time of the 1990 trials did not match semen recovered from the victim to any of the five defendants.
+
+No eyewitness identified any of the five as taking part in the attack on the jogger.
+
+Hair evidence was presented at trial; later mitochondrial DNA testing showed that the hairs were not related to the victim or the crime.
+
+In 2002, the DNA profile from the rape kit and from a sock found at the scene matched Matias Reyes.

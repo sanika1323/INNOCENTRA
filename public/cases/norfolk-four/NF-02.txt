@@ -1,0 +1,17 @@
+CODE: NF-02
+TITLE: Interrogations and confessions
+KIND: interrogation_record
+AUTHOR: INNOCENTRA educational summary (public record)
+BASIS: established
+---
+This is an educational summary written for INNOCENTRA. It paraphrases published accounts of the public record and is not an original case document.
+
+Danial Williams was questioned for about eight hours before Detective Robert Glenn Ford took over the interrogation.
+
+After being told he had failed a polygraph examination, Williams confessed on July 9, 1997.
+
+Joseph Dick Jr., Williams's roommate and a shipmate, was the second to confess, giving an account that conflicted with both Williams's confession and the crime scene.
+
+Within months, Derek Tice and Eric Wilson had also confessed, and three other men were arrested and later released.
+
+As more men confessed, the number of alleged attackers grew, although the crime scene did not indicate a large number of assailants.
