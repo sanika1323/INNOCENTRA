@@ -1,0 +1,11 @@
+CODE: DL-01
+TITLE: Disclosure Log — State v. Leo Grant
+KIND: disclosure_log
+AUTHOR: City Prosecutor's Office
+DATE: 2026-05-10
+---
+Item 1 — Police report IR-01. Disclosed.
+
+Item 2 — Witness statement WS-01 (Anna Ruiz). Disclosed.
+
+Item 3 — Witness statement WS-02 (Ben Okafor). Disclosed.

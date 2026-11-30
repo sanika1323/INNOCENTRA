@@ -1,0 +1,11 @@
+CODE: WS-01
+TITLE: Witness Statement — Anna Ruiz (cashier)
+KIND: witness_statement
+AUTHOR: Anna Ruiz
+DATE: 2026-05-03
+---
+I was the only cashier at Corner Café that evening.
+
+At about 6:30 PM a man took the cash box from the counter and ran out of the front door.
+
+He was wearing a blue jacket and a black cap.

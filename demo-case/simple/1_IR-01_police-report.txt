@@ -1,0 +1,11 @@
+CODE: IR-01
+TITLE: Police Report — Corner Café theft
+KIND: incident_report
+AUTHOR: Officer J. Mendes
+DATE: 2026-05-03
+---
+On May 3 the manager of Corner Café on Elm Street reported that the cash box was taken from the counter.
+
+The manager said CCTV camera 2 was recording the counter all evening.
+
+Leo Grant was stopped two streets away at 7:20 PM. He was wearing a blue jacket.
