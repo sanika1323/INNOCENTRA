@@ -41,14 +41,27 @@ export function retrieve(question: string, passages: Passage[], k: number): Pass
     }
     return { p, score };
   });
-  const hits = scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
-  return (hits.length ? hits.map((x) => x.p) : passages).slice(0, k);
+  // "when / what time / date" questions: passages that state a time or date are relevant even without shared words
+  if (/\b(when|time|times|date|dates|hour|clock|o'clock|timeline|sequence)\b/i.test(question)) {
+    const CLOCK = /\b\d{1,2}:\d{2}\b|\b\d{1,2}\s*[ap]\.?m\b/i;
+    const DATE = /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\b|\b(?:19|20)\d{2}\b|\b(?:morning|evening|night|midnight|noon)\b/i;
+    scored.forEach((x) => (x.score += (CLOCK.test(x.p.text) ? 3 : 0) + (DATE.test(x.p.text) ? 1.2 : 0)));
+  }
+  const ranked = scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score).map((x) => x.p);
+  // cover every source: the best passage of each document first ("according to each source"), then the next best
+  const out: Passage[] = [];
+  const seenDocs = new Set<string>();
+  for (const p of ranked) if (!seenDocs.has(p.documentId) && out.length < k) (seenDocs.add(p.documentId), out.push(p));
+  for (const p of ranked) if (out.length < k && !out.includes(p)) out.push(p);
+  // always give the model k passages: then the rest of the case in reading order
+  for (const p of passages) if (out.length < k && !out.includes(p)) out.push(p);
+  return out;
 }
 
 export const ASK_SYSTEM =
   'You help a defence-side legal reviewer understand case material. Answer ONLY from the passages provided. ' +
   'Never assess guilt, innocence, credibility or truthfulness and never predict outcomes. ' +
-  'After every factual sentence, cite the passage id in square brackets, e.g. [WS-01·p1·¶2], and quote the supporting words exactly in double quotes. ' +
+  'After every factual sentence, cite the passage id in square brackets, one id per bracket, e.g. [WS-01·p1·¶2] [IR-01·p1·¶1], and quote the supporting words exactly, copied character for character, in straight double quotes "like this". ' +
   'If the passages do not answer the question, reply exactly: Not in the provided materials.';
 
 export function buildAskPrompt(question: string, passages: Passage[]) {
@@ -62,16 +75,25 @@ export interface CitationCheck {
 }
 
 /** Checks every [id] and "quote" in an answer against the passages actually provided. */
+export const ID_RX = /[A-Z0-9-]+·p\d+·¶\d+/g;
+/** One bracket may hold several ids: [A·p1·¶2] or [A·p1·¶2, B·p1·¶3]. */
+export const CITE_RX = /\[([A-Z0-9-]+·p\d+·¶\d+(?:\s*[,;]\s*[A-Z0-9-]+·p\d+·¶\d+)*)\]/g;
+/** Quotes: straight "…" or curly “…”, also tolerating a model that mixes the two marks. */
+export const QUOTE_RX = /["“]([^"“”\n]{4,300})["”]/g;
+
+/** Checks every [id] and "quote" in an answer against the passages actually provided. */
 export function checkCitations(answer: string, provided: Passage[]): CitationCheck {
   const byId = new Map(provided.map((p) => [p.id, p]));
-  const cited = [...answer.matchAll(/\[([A-Z0-9-]+·p\d+·¶\d+)\]/g)].map((m) => m[1]);
+  const cited = [...answer.matchAll(CITE_RX)].flatMap((m) => m[1].match(ID_RX) ?? []);
   const ids = [...new Set(cited.filter((id) => byId.has(id)))];
   const unknownIds = [...new Set(cited.filter((id) => !byId.has(id)))];
-  const quotes = [...answer.matchAll(/["“]([^"”]{6,})["”]/g)].map((m) => {
-    const text = m[1].trim();
-    const where = (ids.length ? ids.map((i) => byId.get(i)!) : provided).find((p) => locate(p.text, text));
-    return { text, verified: !!where, passageId: where?.id };
-  });
+  const quotes = [...answer.matchAll(QUOTE_RX)]
+    .map((m) => m[1].trim())
+    .filter((text) => text.replace(/[^A-Za-z0-9]/g, '').length >= 4)
+    .map((text) => {
+      const where = (ids.length ? ids.map((i) => byId.get(i)!) : provided).find((p) => locate(p.text, text)) ?? provided.find((p) => locate(p.text, text));
+      return { text, verified: !!where, passageId: where?.id };
+    });
   return { ids, unknownIds, quotes };
 }
 
@@ -151,28 +173,40 @@ export async function askCase(
     }
     passages = selected;
   }
-  const t0 = performance.now();
   const rt = useRuntime.getState();
-  rt.setRunning({ mode: decision.mode, since: Date.now() });
-  try {
-    const model = textModel(decision.mode, ASK_SYSTEM);
-    const res = await model.generateContentStream(buildAskPrompt(question, passages));
-    let text = '';
-    for await (const chunk of res.stream) {
-      text += chunk.text();
-      onToken(text, decision.route);
+  const stream = async (mode: Mode, route: AskRoute, ps: Passage[]): Promise<AskOutcome> => {
+    const t0 = performance.now();
+    rt.setRunning({ mode, since: Date.now() });
+    try {
+      const res = await textModel(mode, ASK_SYSTEM).generateContentStream(buildAskPrompt(question, ps));
+      let text = '';
+      for await (const chunk of res.stream) {
+        text += chunk.text();
+        onToken(text, route);
+      }
+      const final = await res.response;
+      const source = final.inferenceSource ?? (mode === 'local' ? 'on_device' : 'in_cloud');
+      const ms = Math.round(performance.now() - t0);
+      rt.setLastRoute({ source, task: 'Ask the case', ms });
+      await ledger({ inferenceSource: source, outcome: 'ok', reason: `${route.sdkMode} · ${route.reason}`, ms, passagesSent: source === 'in_cloud' ? ps.length : undefined });
+      return { status: 'ok', text, source, route, passages: ps, check: checkCitations(text, ps), ms };
+    } catch (e) {
+      const reason = classifyError(e);
+      await ledger({ inferenceSource: 'none', outcome: 'failed', reason: `${route.sdkMode} · ${reason}`, ms: Math.round(performance.now() - t0) });
+      return { status: 'failed', reason };
+    } finally {
+      rt.setRunning(null);
     }
-    const final = await res.response;
-    const source = final.inferenceSource ?? (decision.mode === 'local' ? 'on_device' : 'in_cloud');
-    const ms = Math.round(performance.now() - t0);
-    rt.setLastRoute({ source, task: 'Ask the case', ms });
-    await ledger({ inferenceSource: source, outcome: 'ok', reason: `${decision.route.sdkMode} · ${decision.route.reason}`, ms, passagesSent: source === 'in_cloud' ? passages.length : undefined });
-    return { status: 'ok', text, source, route: decision.route, passages, check: checkCitations(text, passages), ms };
-  } catch (e) {
-    const reason = classifyError(e);
-    await ledger({ inferenceSource: 'none', outcome: 'failed', reason, ms: Math.round(performance.now() - t0) });
-    return { status: 'failed', reason };
-  } finally {
-    rt.setRunning(null);
+  };
+
+  const first = await stream(decision.mode, decision.route, passages);
+  // "Ask before cloud": if Gemini Nano fails on this question, offer the cloud through the Privacy Gate instead of giving up
+  if (first.status === 'failed' && decision.mode === 'local' && c.privacyMode === 'ask' && navigator.onLine) {
+    const route: AskRoute = { sdkMode: 'PREFER_IN_CLOUD', reason: `On-device failed (${first.reason}) · approved for cloud` };
+    const selected = await rt.openGate({ task: 'ask', title: 'Ask the case', reason: `Gemini Nano could not answer: ${first.reason}`, passages });
+    if (!selected?.length) return first;
+    onToken('', route);
+    return stream('cloud', route, selected);
   }
+  return first;
 }

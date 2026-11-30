@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type { CaseRecord, Passage, SourceRef } from '@/core/types';
 import { usePassages } from '@/data/hooks';
 import { useRuntime } from '@/store/runtime.store';
-import { askCase, type AskOutcome, type AskRoute } from '@/ai/ask';
+import { askCase, CITE_RX, ID_RX, QUOTE_RX, type AskOutcome, type AskRoute } from '@/ai/ask';
 import { explainProbe } from '@/ai/probe';
 import { localCharLimit } from '@/services/remoteConfig';
 import { SourceCitation } from '@/components/shared/Evidence';
@@ -181,25 +181,32 @@ function AnswerCard({ t, pmap }: { t: Turn; pmap: Map<string, Passage> }) {
   const text = out?.status === 'ok' ? out.text : t.live;
   const check = out?.status === 'ok' ? out.check : null;
   const verifiedQuotes = new Set(check?.quotes.filter((x) => x.verified).map((x) => x.text));
-  const parts = text.split(/(\[[A-Z0-9-]+·p\d+·¶\d+\]|["“][^"”]{6,}["”])/g);
+  const nc = (src: string) => src.replace(/\((?!\?)/g, '(?:'); // inner groups must not capture, or split() duplicates them
+  const parts = text.split(new RegExp(`(${nc(CITE_RX.source)}|${nc(QUOTE_RX.source)})`, 'g'));
   return (
     <div className="rounded-2xl border border-white/[.08] bg-[#16161c] p-4" data-testid="ask-answer">
       <RouteBadge source={out?.status === 'ok' ? out.source : undefined} route={t.route} />
       <div className="mt-3 text-[14px] leading-relaxed text-[#ececf2]">
         {!text && <span className="mono text-[12px] text-[var(--muted)]">{t.scope === 'case' ? 'Reading the whole case…' : 'Finding the relevant passages…'}</span>}
         {parts.map((p, i) => {
-          const id = p.match(/^\[([A-Z0-9-]+·p\d+·¶\d+)\]$/)?.[1];
-          if (id) {
-            const ps = pmap.get(id);
-            if (!ps) return <span key={i} className="mono text-[11px] text-[var(--red)] line-through" title="Cited passage does not exist">[{id}]</span>;
-            const ref: SourceRef = { passageId: id, documentId: ps.documentId, quote: ps.text.slice(0, 80), page: ps.page, para: ps.para, verified: true };
+          if (new RegExp(`^${CITE_RX.source}$`).test(p)) {
             return (
-              <span key={i} className="mx-0.5 inline-block align-middle">
-                <SourceCitation refData={ref} compact />
+              <span key={i} className="mx-0.5 inline-flex flex-wrap gap-1 align-middle">
+                {(p.match(ID_RX) ?? []).map((id) => {
+                  const ps = pmap.get(id);
+                  if (!ps)
+                    return (
+                      <span key={id} className="mono text-[11px] text-[var(--red)] line-through" title="Cited passage does not exist">
+                        [{id}]
+                      </span>
+                    );
+                  const ref: SourceRef = { passageId: id, documentId: ps.documentId, quote: ps.text.slice(0, 80), page: ps.page, para: ps.para, verified: true };
+                  return <SourceCitation key={id} refData={ref} compact />;
+                })}
               </span>
             );
           }
-          const qm = p.match(/^["“]([^"”]{6,})["”]$/);
+          const qm = p.match(new RegExp(`^${QUOTE_RX.source}$`));
           if (qm && check) {
             const ok = verifiedQuotes.has(qm[1].trim());
             return (

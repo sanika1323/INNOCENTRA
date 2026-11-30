@@ -13,15 +13,12 @@ import { CasePoster } from '@/components/art/CasePoster';
 import { Icon } from '@/components/shared/Icon';
 import { ArtIcon } from '@/components/shared/ArtIcon';
 import { RoutePill } from './RoutePill';
+import { CaseGuide } from './CaseGuide';
 import { AskPanel } from '@/features/ask/AskPanel';
 import { askEnabled } from '@/services/remoteConfig';
-import type { PrivacyMode } from '@/core/types';
+import { AI_MODE_ORDER, AI_MODES } from '@/components/shared/aiModes';
 
-const PRIVACY: Record<PrivacyMode, { label: string; color: string; icon: string; title: string; next: PrivacyMode }> = {
-  auto: { label: 'Auto hybrid', color: '#22c55e', icon: 'sparkle', title: 'SDK hybrid (PREFER_ON_DEVICE): Gemini Nano when available, otherwise the cloud. For public or synthetic material.', next: 'ask' },
-  ask: { label: 'Ask before cloud', color: '#a855f7', icon: 'cloud', title: 'Nano on device; the cloud only after you approve exactly which passages are sent.', next: 'local_only' },
-  local_only: { label: 'Local only', color: '#fbbf24', icon: 'lock', title: 'Gemini Nano only. Nothing is ever sent to the cloud.', next: 'auto' },
-};
+
 
 export const CASE_TABS = [
   { to: '', label: 'Story', art: 'story', color: '#4CFF3A', testid: 'story' },
@@ -57,6 +54,12 @@ export function CaseLayout() {
   const setActivity = useInvestigation((s) => s.setActivityOpen);
   const [searchOpen, setSearchOpen] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
+  const [modeOpen, setModeOpen] = useState(false);
+  useEffect(() => {
+    const open = () => setAskOpen(true);
+    window.addEventListener('innocentra:ask', open);
+    return () => window.removeEventListener('innocentra:ask', open);
+  }, []);
   const [noteOpen, setNoteOpen] = useState(true);
   const reviewed = queue.filter((q) => q.decision).length;
   const pct = queue.length ? Math.round((reviewed / queue.length) * 100) : 0;
@@ -97,9 +100,11 @@ export function CaseLayout() {
   if (!c) return <div className="grid h-full place-items-center text-[var(--muted)]">Case not found.</div>;
   return (
     <div className="flex h-full flex-col">
-      <div className="relative z-20 shrink-0 overflow-hidden border-b border-white/5">
-        <CasePoster theme={c.theme} seed={c.id} className="absolute inset-0 h-full w-full opacity-50" animated={false} />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0f] via-[#0b0b0fd9] to-[#0b0b0fb3]" />
+      <div className="relative z-30 shrink-0 border-b border-white/5">
+        <div className="absolute inset-0 overflow-hidden">
+          <CasePoster theme={c.theme} seed={c.id} className="absolute inset-0 h-full w-full opacity-50" animated={false} />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0f] via-[#0b0b0fd9] to-[#0b0b0fb3]" />
+        </div>
         <div className="relative flex items-center gap-4 px-5 py-3">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <div className="relative hidden h-[52px] w-[92px] shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15 sm:block">
@@ -135,16 +140,54 @@ export function CaseLayout() {
               <Icon name="search" size={17} />
             </button>
             {!online && <span className="tag" style={{ color: 'var(--amber)' }}>Offline</span>}
-            <button
-              className="tag"
-              style={{ color: PRIVACY[c.privacyMode].color }}
-              title={`${PRIVACY[c.privacyMode].title} Click to change.`}
-              onClick={() => db.cases.update(c.id, { privacyMode: PRIVACY[c.privacyMode].next, updatedAt: nowIso() })}
-              data-testid="privacy-toggle"
-            >
-              <Icon name={PRIVACY[c.privacyMode].icon} size={11} />
-              <span className="hidden xl:inline">{PRIVACY[c.privacyMode].label}</span>
-            </button>
+            <div className="relative">
+              <button
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] font-semibold"
+                style={{ color: AI_MODES[c.privacyMode].color, background: `${AI_MODES[c.privacyMode].color}1f`, boxShadow: `inset 0 0 0 1px ${AI_MODES[c.privacyMode].color}88` }}
+                title={`AI mode: ${AI_MODES[c.privacyMode].line} Click to change.`}
+                onClick={() => setModeOpen((v) => !v)}
+                aria-expanded={modeOpen}
+                data-testid="privacy-toggle"
+              >
+                <Icon name={AI_MODES[c.privacyMode].icon} size={12} />
+                {AI_MODES[c.privacyMode].label}
+                <span className="opacity-70">▾</span>
+              </button>
+              {modeOpen && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setModeOpen(false)} />
+                  <div className="glass-panel absolute right-0 top-full z-50 mt-2 w-[330px] space-y-1.5 rounded-2xl p-2" role="menu" data-testid="ai-mode-menu">
+                    <div className="px-2 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-[.14em] text-[var(--muted)]">AI mode for this case</div>
+                    {AI_MODE_ORDER.map((k) => {
+                      const m = AI_MODES[k];
+                      const on = c.privacyMode === k;
+                      return (
+                        <button
+                          key={k}
+                          role="menuitemradio"
+                          aria-checked={on}
+                          onClick={() => (db.cases.update(c.id, { privacyMode: k, updatedAt: nowIso() }), setModeOpen(false))}
+                          className="flex w-full items-start gap-3 rounded-xl p-2.5 text-left transition hover:bg-white/5"
+                          style={on ? { background: `${m.color}1c`, boxShadow: `inset 0 0 0 1px ${m.color}88` } : undefined}
+                          data-testid={`ai-mode-${k}`}
+                        >
+                          <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full" style={{ background: `${m.color}30`, color: m.color }}>
+                            <Icon name={m.icon} size={15} />
+                          </span>
+                          <span>
+                            <span className="block text-[13.5px] font-semibold">
+                              {m.label} {on && <span style={{ color: m.color }}>✓</span>}
+                            </span>
+                            <span className="block text-[11.5px] leading-snug text-[#b4b4c2]">{m.line}</span>
+                            <span className="mono mt-0.5 block text-[9.5px] text-[#7a7a8c]">{m.sdk}</span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+            </div>
             {askEnabled() && (
               <button className="btn whitespace-nowrap rounded-xl border-0 bg-gradient-to-r from-[#22c55e] via-[#3b82f6] to-[#a855f7] px-3.5 py-1.5 text-[13px] font-semibold text-white shadow-[0_6px_24px_rgba(59,130,246,.45)] hover:brightness-110" onClick={() => setAskOpen(true)} data-testid="ask-open">
                 <Icon name="sparkle" size={14} /> Ask AI
@@ -160,6 +203,7 @@ export function CaseLayout() {
           </div>
         </div>
       </div>
+      <CaseGuide caseId={caseId} />
       {c.disclaimer && noteOpen && (
         <div className="flex shrink-0 items-center gap-2.5 border-b border-[rgba(255,184,107,.15)] bg-[rgba(255,184,107,.05)] px-5 py-1 text-[11px] text-[#ffd9a8]" data-testid="sample-disclaimer" title={c.disclaimer}>
           <Icon name="shield" size={12} />

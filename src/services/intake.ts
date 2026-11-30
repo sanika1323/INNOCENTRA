@@ -1,6 +1,6 @@
 import { db, nowIso } from '@/data/db';
 import { guessKind, parseFrontMatter, segment, sha256 } from '@/core/segmenter';
-import type { CaseRecord, CaseType, DocumentKind, DocumentRecord } from '@/core/types';
+import type { CaseRecord, CaseType, DocumentKind, DocumentRecord, PrivacyMode } from '@/core/types';
 import { useRuntime } from '@/store/runtime.store';
 
 export interface IntakeInput {
@@ -111,9 +111,11 @@ export async function createCase(input: {
   location?: string;
   year?: string;
   id?: string;
+  privacyMode?: PrivacyMode;
 }): Promise<CaseRecord> {
   const id = input.id ?? `case-${Date.now().toString(36)}`;
-  const c: CaseRecord = { ...input, id, privacyMode: 'ask', createdAt: nowIso(), updatedAt: nowIso(), kind: 'user', theme: 'network', lastOpenedAt: nowIso() };
+  const { privacyMode = 'ask', ...rest } = input;
+  const c: CaseRecord = { ...rest, id, privacyMode, createdAt: nowIso(), updatedAt: nowIso(), kind: 'user', theme: 'network', lastOpenedAt: nowIso() };
   await db.cases.put(c);
   return c;
 }

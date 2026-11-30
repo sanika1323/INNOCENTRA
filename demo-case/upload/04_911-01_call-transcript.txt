@@ -1,0 +1,13 @@
+CODE: 911-01
+TITLE: 911 Call Transcript — Brookfield Emergency Communications
+KIND: call_transcript
+AUTHOR: Brookfield Emergency Communications
+DATE: 2026-04-14
+---
+Call received 20:31:40. Caller identifies herself as Priya Nair, pharmacy technician at Lakeview Pharmacy.
+
+Caller: A man just robbed the pharmacy, he took cash and medicine and ran out the back.
+
+Dispatcher: Is anyone hurt? Caller: No, nobody is hurt.
+
+Call ended 20:34:05.

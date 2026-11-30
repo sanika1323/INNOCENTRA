@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/services/auth';
 import { firebase, isFirebaseConfigured } from '@/services/firebase';
 import { cloudModel, localCharLimit, remoteConfigStatus } from '@/services/remoteConfig';
+import { testCloud, testLocal, type SelfTestResult } from '@/ai/selfTest';
 import { useRuntime } from '@/store/runtime.store';
 import { useInvestigation } from '@/store/investigation.store';
 import { probeNano, explainProbe } from '@/ai/probe';
@@ -104,6 +105,8 @@ export function SettingsDialog({ open, onOpenChange }: { open: boolean; onOpenCh
             </div>
           </section>
 
+          <AiSelfTest />
+
           <section className="mt-6">
             <div className="eyebrow mb-2">Backend</div>
             <div className="solid-panel space-y-1.5 rounded-xl p-4 text-[13px]">
@@ -173,5 +176,47 @@ function Row({ k, v, ok }: { k: string; v: string; ok: boolean }) {
         {v}
       </span>
     </div>
+  );
+}
+
+function AiSelfTest() {
+  const [busy, setBusy] = useState(false);
+  const [res, setRes] = useState<{ local?: SelfTestResult; cloud?: SelfTestResult }>({});
+  const run = async () => {
+    setBusy(true);
+    setRes({});
+    const [local, cloud] = await Promise.all([testLocal(), testCloud()]);
+    setRes({ local, cloud });
+    setBusy(false);
+  };
+  const line = (label: string, color: string, r?: SelfTestResult, id?: string) => (
+    <div className="flex items-start gap-3 rounded-xl bg-black/30 p-3" data-testid={id}>
+      <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-bold" style={{ background: r ? (r.ok ? '#22c55e33' : '#ff475733') : 'rgba(255,255,255,.06)', color: r ? (r.ok ? '#4cff3a' : '#ff6b75') : '#a1a1b0' }}>
+        {r ? (r.ok ? '✓' : '✕') : '·'}
+      </span>
+      <div className="min-w-0 text-[13px]">
+        <div className="font-semibold" style={{ color }}>
+          {label}
+          {r?.source && <span className="mono ml-2 text-[10.5px] text-[#c9c9d4]">inferenceSource = {r.source}</span>}
+          {r?.ms != null && <span className="mono ml-2 text-[10.5px] text-[var(--muted)]">{r.ms} ms</span>}
+        </div>
+        <div className="break-words text-[12px] text-[#b4b4c2]">{r ? r.detail : busy ? 'testing…' : 'not tested yet'}</div>
+      </div>
+    </div>
+  );
+  return (
+    <section className="mt-6">
+      <div className="mb-2 flex items-center justify-between">
+        <div className="eyebrow">AI check · both lanes</div>
+        <button className="btn btn-primary py-1.5 text-[12.5px]" onClick={run} disabled={busy} data-testid="ai-selftest">
+          {busy ? 'Testing…' : 'Test AI now'}
+        </button>
+      </div>
+      <div className="space-y-2">
+        {line('On-device · Gemini Nano (ONLY_ON_DEVICE)', '#4cff3a', res.local, 'selftest-local')}
+        {line('Cloud · Gemini via Firebase AI Logic (ONLY_IN_CLOUD)', '#60a5fa', res.cloud, 'selftest-cloud')}
+      </div>
+      <p className="mt-2 text-[11.5px] text-[var(--muted)]">Sends a one-word test prompt only. No case text leaves the device.</p>
+    </section>
   );
 }

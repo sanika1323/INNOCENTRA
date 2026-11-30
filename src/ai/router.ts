@@ -50,7 +50,7 @@ export function classifyError(e: unknown): string {
   const status = err?.customErrorData?.status;
   if (status === 429 || /quota|resource.?exhausted|429/.test(msg)) return 'Cloud quota exceeded: try again later';
   if (/app.?check|attestation|401|403|permission/.test(msg) || status === 401 || status === 403)
-    return 'Rejected by App Check / permissions: check App Check setup';
+    return `Rejected by App Check / permissions: ${(err?.message || String(e)).replace(/^FirebaseError:\s*/, '').slice(0, 220)}`;
   if (err?.code === 'fetch-error' || /network|failed to fetch|offline/.test(msg)) return 'Network error reaching Firebase AI Logic';
   if (err?.code === 'api-not-enabled') return 'Firebase AI Logic API not enabled for this project';
   if (err?.code === 'unsupported') return 'On-device model not available for this request';

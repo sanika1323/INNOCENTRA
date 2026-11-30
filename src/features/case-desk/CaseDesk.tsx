@@ -276,34 +276,56 @@ function DocInspector({ doc, findings, onAnalyse, running }: { doc: DocumentReco
   const selectSource = useInvestigation((s) => s.selectSource);
   return (
     <>
-      <div className="ai-surface rounded-2xl p-4">
-        <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 text-[15px] font-semibold">
-            <ArtIcon name="star" size={30} /> AI summary
+      <div className="relative overflow-hidden rounded-3xl p-4" style={{ background: 'linear-gradient(150deg, rgba(168,85,247,.28), rgba(59,130,246,.14) 45%, rgba(20,20,28,.9))', boxShadow: 'inset 0 0 0 1px rgba(168,85,247,.45), 0 16px 50px rgba(124,58,237,.25)' }} data-testid="ai-summary">
+        <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-[#a855f7] opacity-30 blur-3xl" />
+        <div className="relative flex items-center justify-between gap-2">
+          <span className="flex items-center gap-2.5 text-[16px] font-bold">
+            <ArtIcon name="star" size={34} /> AI summary
           </span>
-          {summary && <OriginBadge origin={summary.origin} />}
+          {summary && (
+            <span
+              className="mono inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold text-white"
+              style={summary.origin === 'on_device' ? { background: 'rgba(34,197,94,.25)', boxShadow: 'inset 0 0 0 1px #22c55e' } : summary.origin === 'in_cloud' ? { background: 'rgba(59,130,246,.25)', boxShadow: 'inset 0 0 0 1px #3b82f6' } : { background: 'rgba(255,255,255,.08)' }}
+              data-testid="summary-route"
+            >
+              <Icon name={summary.origin === 'in_cloud' ? 'cloud' : 'chip'} size={11} />
+              {summary.origin === 'on_device' ? 'ON-DEVICE · Nano' : summary.origin === 'in_cloud' ? 'IN-CLOUD · Gemini' : summary.origin}
+            </span>
+          )}
         </div>
         {summary ? (
-          <ul className="mt-3 space-y-2.5">
+          <ol className="relative mt-3.5 space-y-2.5">
             {summary.claims.map((cl, i) => (
-              <li key={i} className="text-[13px] leading-snug">
-                {cl.text} <SourceCitation refData={cl.ref} compact navigate={false} />
-              </li>
+              <motion.li key={i} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.07 }} className="flex gap-3 rounded-2xl bg-black/30 p-3">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] font-bold text-white" style={{ background: ['linear-gradient(135deg,#4cff3a,#14b8a6)', 'linear-gradient(135deg,#3b82f6,#a855f7)', 'linear-gradient(135deg,#fbbf24,#fb923c)', 'linear-gradient(135deg,#ec4899,#a855f7)', 'linear-gradient(135deg,#22d3ee,#3b82f6)'][i % 5] }}>
+                  {i + 1}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[13.5px] leading-snug text-[#f0f0f6]">{cl.text}</span>
+                  <span className="mt-1.5 inline-flex items-center gap-1.5">
+                    <ArtIcon name="check" size={16} />
+                    <SourceCitation refData={cl.ref} compact navigate={false} />
+                  </span>
+                </span>
+              </motion.li>
             ))}
             {summary.claims.length === 0 && <li className="text-[12.5px] text-[var(--muted)]">No claim survived citation verification.</li>}
-          </ul>
+          </ol>
         ) : (
-          <div className="mt-2">
-            <button className="mt-1 flex w-full items-center gap-3 rounded-2xl bg-black/30 p-3 text-left transition hover:bg-black/50 disabled:opacity-50" onClick={onAnalyse} disabled={running}>
-              <span className={`orb orb-ai ${running ? 'animate-spin' : ''}`}>
-                <Icon name="sparkle" size={18} />
-              </span>
-              <span>
-                <span className="block text-[14px] font-semibold">{running ? 'Analysing…' : 'Analyse'}</span>
-                <span className="mono block text-[10.5px] text-[var(--muted)]">Gemini Nano · cloud on approval</span>
-              </span>
-            </button>
-          </div>
+          <button className="relative mt-3 flex w-full items-center gap-3 rounded-2xl bg-black/35 p-3 text-left transition hover:bg-black/50 disabled:opacity-50" onClick={onAnalyse} disabled={running}>
+            <span className={`orb orb-ai ${running ? 'animate-spin' : ''}`}>
+              <Icon name="sparkle" size={18} />
+            </span>
+            <span>
+              <span className="block text-[14px] font-semibold">{running ? 'Analysing…' : 'Analyse this document'}</span>
+              <span className="mono block text-[10.5px] text-[#c9c9d4]">cited bullets · every quote verified</span>
+            </span>
+          </button>
+        )}
+        {summary && (
+          <button className="relative mt-2.5 inline-flex items-center gap-1.5 text-[11.5px] text-[#d8b4fe] hover:text-white disabled:opacity-50" onClick={onAnalyse} disabled={running}>
+            <Icon name="sparkle" size={12} /> {running ? 'Analysing…' : 'Analyse again'}
+          </button>
         )}
       </div>
       <div>

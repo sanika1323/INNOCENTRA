@@ -1,0 +1,17 @@
+CODE: DL-01
+TITLE: Disclosure Log — State v. Marcus Hale
+KIND: disclosure_log
+AUTHOR: Brookfield County Prosecutor's Office
+DATE: 2026-04-30
+---
+Item 1 — Incident report IR-01 (Officer L. Ortiz). Disclosed.
+
+Item 2 — Witness statement WS-01 (Priya Nair). Disclosed.
+
+Item 3 — Witness statement WS-02 (Tom Becker). Disclosed.
+
+Item 4 — 911 call audio and transcript 911-01. Disclosed.
+
+Item 5 — Forensic summary FS-01. Disclosed.
+
+Item 6 — Pharmacy CCTV camera 2. Disclosed.

@@ -72,14 +72,20 @@ export function NewCaseCard() {
     <motion.button
       whileHover={{ y: -8, scale: 1.03 }}
       onClick={openCreateCase}
-      className="group relative grid aspect-[16/11] w-full place-items-center overflow-hidden rounded-[22px] text-center ring-1 ring-white/10"
-      style={{ background: 'radial-gradient(80% 80% at 50% 0%, rgba(79,140,255,.25), transparent 70%), linear-gradient(160deg, #1c1c24, #111116)' }}
+      className="group relative block aspect-[16/11] w-full overflow-hidden rounded-[22px] text-left ring-1 ring-[rgba(251,191,36,.45)] shadow-[0_20px_60px_rgba(124,58,237,.35)]"
       data-testid="new-case-card"
+      aria-label="Create new case"
     >
-      <div>
-        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-[#4f8cff] via-[#7c5cff] to-[#2dd4bf] text-[32px] font-light shadow-[0_0_50px_rgba(79,140,255,.55)] transition group-hover:rotate-90">+</div>
-        <div className="font-display mt-4 text-[19px]">Create new case</div>
-        <div className="mt-1 text-[12.5px] text-[var(--muted)]">Bring your own evidence</div>
+      <img src="/brand/art/justice.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
+      <div className="absolute inset-0 bg-[linear-gradient(160deg,rgba(124,58,237,.55),rgba(11,11,22,.35)_45%,rgba(11,11,22,.92))]" />
+      <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
+        <div>
+          <div className="font-display text-[22px] font-bold leading-tight">
+            Create a <span className="text-gold">New Case</span>
+          </div>
+          <div className="mt-1 text-[12.5px] text-[#e4e4ec]">Your evidence · your AI mode</div>
+        </div>
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#7c3aed,#4f46e5_50%,#f59e0b)] text-[30px] font-light text-white shadow-[0_0_0_1px_rgba(251,191,36,.7),0_0_40px_rgba(124,58,237,.7)] transition group-hover:rotate-90">+</span>
       </div>
     </motion.button>
   );
